@@ -2,6 +2,8 @@
   "asOf": "2026-12-29",
   "groups": {
     "desk": "Рабочий стол",
+    "ai": "ИИ и модели",
+    "dev": "Разработка",
     "files": "Файлы и поиск",
     "work": "Документы и учёба",
     "hardware": "Мониторы и ноутбуки",
@@ -10,8 +12,7 @@
     "storage": "Передача и копии",
     "net": "Браузер и пароли",
     "input": "Ввод и автоматизация",
-    "play": "Игры",
-    "dev": "Разработка"
+    "play": "Игры"
   },
   "items": [
     {
@@ -23,7 +24,8 @@
       "note": "Для двух равных окон хватит Win + стрелка. В PowerToys включайте только нужные модули.",
       "choice": true,
       "source": "https://learn.microsoft.com/en-us/windows/powertoys/fancyzones",
-      "keywords": "FancyZones Workspaces окна рабочие области"
+      "keywords": "FancyZones Workspaces окна рабочие области",
+      "id": "Microsoft.PowerToys"
     },
     {
       "group": "desk",
@@ -34,7 +36,8 @@
       "note": "Бесплатно. Настройкам нужен WebView2, а в Windows 11 требуется 22H2 или новее.",
       "choice": true,
       "source": "https://github.com/DayuanJiang/PecoFence",
-      "keywords": "значки иконки плитки папки группировка"
+      "keywords": "значки иконки плитки папки группировка",
+      "id": "DayuanJiang.PecoFence"
     },
     {
       "group": "desk",
@@ -56,7 +59,8 @@
       "note": "Для Windows 10 нужна версия 22H2. Если тема всегда одна, программа не нужна.",
       "choice": false,
       "source": "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode",
-      "keywords": "светлая тёмная тема оформление"
+      "keywords": "светлая тёмная тема оформление",
+      "id": "ArminOsaj.AutoDarkMode"
     },
     {
       "group": "desk",
@@ -66,7 +70,8 @@
       "why": "Добавить часы, статистику и свои виджеты на рабочий стол.",
       "note": "Потребуется подобрать оформление. Для игр можно настроить выгрузку виджетов.",
       "choice": false,
-      "source": "https://docs.rainmeter.net/manual/user-interface/manage/"
+      "source": "https://docs.rainmeter.net/manual/user-interface/manage/",
+      "id": "Rainmeter.Rainmeter"
     },
     {
       "group": "desk",
@@ -75,7 +80,8 @@
       "url": "https://github.com/lively-community/lively",
       "why": "Использовать ролики и анимацию как фон рабочего стола.",
       "note": "Проверьте автоматическую паузу в игре. На батарее статичный фон экономнее.",
-      "choice": false
+      "choice": false,
+      "id": "rocksdanister.LivelyWallpaper"
     },
     {
       "group": "desk",
@@ -84,7 +90,8 @@
       "url": "https://github.com/eythaann/Seelen-UI",
       "why": "Поменять док, панель и размещение окон одной оболочкой.",
       "note": "Требуются Edge и WebView2. Лучше выбрать один док.",
-      "choice": false
+      "choice": false,
+      "id": "Seelen.SeelenUI"
     },
     {
       "group": "desk",
@@ -94,7 +101,8 @@
       "why": "Размещать окна автоматически и перемещаться по ним с клавиатуры.",
       "note": "Потребуется привыкнуть к сочетаниям. Alt + Пробел может быть занят лаунчером.",
       "choice": false,
-      "source": "https://github.com/glzr-io/glazewm/blob/main/resources/assets/sample-config.yaml"
+      "source": "https://github.com/glzr-io/glazewm/blob/main/resources/assets/sample-config.yaml",
+      "id": "glzr-io.glazewm"
     },
     {
       "group": "files",
@@ -105,7 +113,8 @@
       "note": "Основной сценарий — имена и пути. Для поиска внутри документов проверьте индексацию содержимого.",
       "choice": true,
       "source": "https://www.voidtools.com/faq/",
-      "keywords": "поиск по имени файлы"
+      "keywords": "поиск по имени файлы",
+      "id": "voidtools.Everything"
     },
     {
       "group": "files",
@@ -116,7 +125,8 @@
       "note": "Для обычного ZIP часто достаточно встроенной распаковки Windows.",
       "choice": true,
       "source": "https://www.7-zip.org/",
-      "keywords": "архиватор rar zip"
+      "keywords": "архиватор rar zip",
+      "id": "7zip.7zip"
     },
     {
       "group": "files",
@@ -127,7 +137,8 @@
       "note": "При включённом DirectLook в RustyFiles второй предпросмотр обычно лишний.",
       "choice": false,
       "source": "https://github.com/QL-Win/QuickLook",
-      "keywords": "предпросмотр пробел"
+      "keywords": "предпросмотр пробел",
+      "id": "QL-Win.QuickLook"
     },
     {
       "group": "files",
@@ -138,7 +149,8 @@
       "note": "Выберите один лаунчер для Alt + Пробел. Уточните источник поиска в плагине Explorer.",
       "choice": false,
       "source": "https://github.com/Flow-Launcher/docs/blob/main/plugin-explorer.md",
-      "keywords": "лаунчер быстрый запуск поиск"
+      "keywords": "лаунчер быстрый запуск поиск",
+      "id": "Flow-Launcher.Flow-Launcher"
     },
     {
       "group": "files",
@@ -148,7 +160,8 @@
       "why": "Найти повторные файлы или похожие фото в нескольких папках.",
       "note": "Похожие снимки могут оказаться разными кадрами. Сравните результаты перед удалением.",
       "choice": false,
-      "source": "https://github.com/qarmin/czkawka"
+      "source": "https://github.com/qarmin/czkawka",
+      "id": "qarmin.czkawka.gui"
     },
     {
       "group": "work",
@@ -159,7 +172,8 @@
       "note": "Сложные документы Microsoft Office могут потребовать правок. Перед отправкой сверьте оформление.",
       "choice": true,
       "source": "https://help.libreoffice.org/latest/en-US/text/shared/guide/ms_import_export_limitations.html",
-      "keywords": "Word Excel xlsx docx pptx офис аналог"
+      "keywords": "Word Excel xlsx docx pptx офис аналог",
+      "id": "TheDocumentFoundation.LibreOffice"
     },
     {
       "group": "work",
@@ -170,7 +184,8 @@
       "note": "Для редких PDF подойдёт браузер. Для разделения страниц удобнее PDFsam Basic.",
       "choice": false,
       "source": "https://github.com/sumatrapdfreader/sumatrapdf",
-      "keywords": "пдф читалка книги"
+      "keywords": "пдф читалка книги",
+      "id": "SumatraPDF.SumatraPDF"
     },
     {
       "group": "work",
@@ -181,7 +196,8 @@
       "note": "Бесплатно, в том числе для бизнеса. Сначала скачайте языки распознавания.",
       "choice": true,
       "source": "https://www.naps2.com/doc/ocr",
-      "keywords": "сканы сканер распознавание OCR текст"
+      "keywords": "сканы сканер распознавание OCR текст",
+      "id": "Cyanfish.NAPS2"
     },
     {
       "group": "work",
@@ -192,7 +208,8 @@
       "note": "Выберите бесплатную Basic. Для распознавания отсканированного текста лучше NAPS2.",
       "choice": false,
       "source": "https://pdfsam.org/about/",
-      "keywords": "пдф разделить объединить"
+      "keywords": "пдф разделить объединить",
+      "id": "PDFsam.PDFsam"
     },
     {
       "group": "work",
@@ -202,7 +219,8 @@
       "why": "Собирать источники и вставлять ссылки и библиографию в научные тексты.",
       "note": "Для хранения больших вложений онлайн проверьте лимит синхронизации.",
       "choice": false,
-      "source": "https://www.zotero.org/"
+      "source": "https://www.zotero.org/",
+      "id": "DigitalScholar.Zotero"
     },
     {
       "group": "work",
@@ -213,7 +231,8 @@
       "note": "Само приложение бесплатно. Фирменная синхронизация между устройствами оплачивается отдельно.",
       "choice": false,
       "source": "https://obsidian.md/license",
-      "keywords": "заметки база знаний"
+      "keywords": "заметки база знаний",
+      "id": "Obsidian.Obsidian"
     },
     {
       "group": "work",
@@ -223,7 +242,8 @@
       "why": "Хранить заметки, списки и вложения в блокнотах. Есть портативная версия Windows.",
       "note": "Для синхронизации потребуется выбрать хранилище. Joplin Cloud — отдельная услуга.",
       "choice": false,
-      "source": "https://joplinapp.org/"
+      "source": "https://joplinapp.org/",
+      "id": "Joplin.Joplin"
     },
     {
       "group": "hardware",
@@ -234,7 +254,8 @@
       "note": "Нужна поддержка DDC/CI монитором и цепочкой подключения. На ноутбуке сначала проверьте штатные клавиши.",
       "choice": true,
       "source": "https://github.com/xanderfrangos/twinkle-tray",
-      "keywords": "яркость монитор экраны"
+      "keywords": "яркость монитор экраны",
+      "id": "xanderfrangos.twinkletray"
     },
     {
       "group": "hardware",
@@ -245,7 +266,8 @@
       "note": "Для актуального выпуска нужен .NET 10 Runtime x64. При одинаковых экранах сначала выровняйте их в Windows.",
       "choice": false,
       "source": "https://github.com/mgth/LittleBigMouse",
-      "keywords": "несколько мониторов мышь"
+      "keywords": "несколько мониторов мышь",
+      "id": "mgth.LittleBigMouse"
     },
     {
       "group": "hardware",
@@ -255,7 +277,8 @@
       "why": "Менять профиль питания и порог заряда на поддерживаемых ноутбуках ASUS.",
       "note": "Только для совместимых моделей. Перед настройкой проверьте пересечения с фирменными программами.",
       "choice": false,
-      "source": "https://github.com/seerge/g-helper/wiki/FAQ"
+      "source": "https://github.com/seerge/g-helper/wiki/FAQ",
+      "id": "seerge.g-helper"
     },
     {
       "group": "hardware",
@@ -265,7 +288,8 @@
       "why": "Планировать короткие и длинные перерывы за компьютером.",
       "note": "При режиме «Не беспокоить» напоминания могут приостанавливаться.",
       "choice": false,
-      "source": "https://github.com/hovancik/stretchly"
+      "source": "https://github.com/hovancik/stretchly",
+      "id": "Stretchly.Stretchly"
     },
     {
       "group": "media",
@@ -276,7 +300,8 @@
       "note": "Для простого снимка хватит Win + Shift + S. Для личных документов отключите действия загрузки.",
       "choice": true,
       "source": "https://github.com/ShareX/ShareX",
-      "keywords": "скриншот снимок экрана"
+      "keywords": "скриншот снимок экрана",
+      "id": "ShareX.ShareX"
     },
     {
       "group": "media",
@@ -287,7 +312,8 @@
       "note": "Classic бесплатна и для бизнеса. Дополнительные функции для презентаций есть в Pro.",
       "choice": false,
       "source": "https://imageglass.org/license?type=classic",
-      "keywords": "картинки просмотр фото"
+      "keywords": "картинки просмотр фото",
+      "id": "DuongDieuPhap.ImageGlass"
     },
     {
       "group": "media",
@@ -297,7 +323,8 @@
       "why": "Обрезать изображение, работать со слоями и разметить скриншот.",
       "note": "На сайте есть бесплатная версия. Проверьте требования к процессору, в частности AVX2 для x64.",
       "choice": false,
-      "keywords": "редактор фото слои"
+      "keywords": "редактор фото слои",
+      "id": "dotPDN.PaintDotNet"
     },
     {
       "group": "media",
@@ -306,7 +333,8 @@
       "url": "https://krita.org/en/download/",
       "why": "Рисовать с графическим планшетом, кистями и слоями.",
       "note": "Для быстрой обрезки снимка проще штатные «Фотографии».",
-      "choice": false
+      "choice": false,
+      "id": "KDE.Krita"
     },
     {
       "group": "media",
@@ -316,7 +344,8 @@
       "why": "Открывать локальные видео, диски и потоки. Настраивать задержку субтитров.",
       "note": "Для тяжёлого видео без аппаратного декодирования потребуется запас мощности процессора.",
       "choice": false,
-      "source": "https://docs.videolan.me/vlc-user/en/lore/vlc/about.html"
+      "source": "https://docs.videolan.me/vlc-user/en/lore/vlc/about.html",
+      "id": "VideoLAN.VLC"
     },
     {
       "group": "media",
@@ -326,7 +355,8 @@
       "why": "Уменьшить размер записи для телефона или публикации, выбрать формат и разрешение.",
       "note": "Видеоряд перекодируется. До проверки качества сохраните исходник.",
       "choice": false,
-      "source": "https://handbrake.fr/"
+      "source": "https://handbrake.fr/",
+      "id": "HandBrake.HandBrake"
     },
     {
       "group": "media",
@@ -337,7 +367,8 @@
       "note": "Нагрузка зависит от кодировщика и разрешения. Сделайте пробную запись со звуком.",
       "choice": false,
       "source": "https://obsproject.com/kb/system-requirements",
-      "keywords": "запись экрана стрим трансляция"
+      "keywords": "запись экрана стрим трансляция",
+      "id": "OBSProject.OBSStudio"
     },
     {
       "group": "media",
@@ -347,7 +378,8 @@
       "why": "Обрезать запись речи, свести дорожки и убрать отдельные шумы.",
       "note": "Для короткой голосовой заметки достаточно штатной записи звука.",
       "choice": false,
-      "keywords": "запись звука микрофон аудиоредактор"
+      "keywords": "запись звука микрофон аудиоредактор",
+      "id": "Audacity.Audacity"
     },
     {
       "group": "media",
@@ -357,7 +389,8 @@
       "why": "Управлять громкостью отдельных приложений из трея.",
       "note": "Сначала попробуйте встроенный микшер Windows, если меняете громкость лишь изредка.",
       "choice": false,
-      "keywords": "микшер аудио звук"
+      "keywords": "микшер аудио звук",
+      "id": "File-New-Project.EarTrumpet"
     },
     {
       "group": "care",
@@ -368,7 +401,8 @@
       "note": "Бесплатно для личного использования. Удалять системные файлы по размеру опасно.",
       "choice": true,
       "source": "https://diskanalyzer.com/",
-      "keywords": "размер папок кончилось место что занимает диск"
+      "keywords": "размер папок кончилось место что занимает диск",
+      "id": "AntibodySoftware.WizTree"
     },
     {
       "group": "care",
@@ -379,7 +413,8 @@
       "note": "Некоторые USB-переходники и RAID-контроллеры не передают данные. Хороший статус не гарантирует сохранность файлов.",
       "choice": false,
       "source": "https://crystalmark.info/en/software/crystaldiskinfo/",
-      "keywords": "здоровье диска SSD HDD"
+      "keywords": "здоровье диска SSD HDD",
+      "id": "CrystalDewWorld.CrystalDiskInfo"
     },
     {
       "group": "care",
@@ -389,7 +424,8 @@
       "why": "Проверить температуры, нагрузку и частоты компонентов под нагрузкой.",
       "note": "Бесплатная редакция предназначена для некоммерческого использования.",
       "choice": false,
-      "keywords": "температура датчики нагрев"
+      "keywords": "температура датчики нагрев",
+      "id": "REALiX.HWiNFO"
     },
     {
       "group": "care",
@@ -398,7 +434,8 @@
       "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns",
       "why": "Проверить дополнительные источники автозагрузки и повторные записи.",
       "note": "Начните с вкладки автозагрузки в диспетчере задач. В Autoruns проверьте назначение записи до изменений.",
-      "choice": false
+      "choice": false,
+      "id": "Microsoft.Sysinternals.Autoruns"
     },
     {
       "group": "care",
@@ -408,7 +445,8 @@
       "why": "Смотреть доступные обновления программ из разных каталогов в одном окне.",
       "note": "Результат зависит от источников пакетов. Если уже пользуетесь WinGet, попробуйте команду winget upgrade.",
       "choice": false,
-      "source": "https://github.com/Devolutions/UniGetUI"
+      "source": "https://github.com/Devolutions/UniGetUI",
+      "id": "Devolutions.UniGetUI"
     },
     {
       "group": "storage",
@@ -419,7 +457,8 @@
       "note": "Оба устройства должны видеть друг друга в локальной сети. Гостевой Wi-Fi может изолировать клиентов.",
       "choice": true,
       "source": "https://localsend.org/",
-      "keywords": "Передача по wifi wi-fi Android iOS телефон фотографии"
+      "keywords": "Передача по wifi wi-fi Android iOS телефон фотографии",
+      "id": "LocalSend.LocalSend"
     },
     {
       "group": "storage",
@@ -430,7 +469,8 @@
       "note": "Пароль хранилища нужен для восстановления. Проверьте возврат файла из копии.",
       "choice": false,
       "source": "https://kopia.io/docs/faqs/",
-      "keywords": "бэкап бекап backup резервная копия восстановление история"
+      "keywords": "бэкап бекап backup резервная копия восстановление история",
+      "id": "Kopia.KopiaUI"
     },
     {
       "group": "storage",
@@ -441,7 +481,8 @@
       "note": "В бесплатной редакции одно задание. Подготовьте носитель восстановления и отдельный диск для копии.",
       "choice": false,
       "source": "https://helpcenter.veeam.com/docs/agentforwindows/userguide/scheduled_backup_job.html",
-      "keywords": "образ диска бэкап резервная копия backup"
+      "keywords": "образ диска бэкап резервная копия backup",
+      "id": "Veeam.VeeamAgent"
     },
     {
       "group": "storage",
@@ -463,7 +504,8 @@
       "note": "Удаления тоже синхронизируются. Для восстановления храните отдельную резервную копию.",
       "choice": false,
       "source": "https://docs.syncthing.net/users/faq.html",
-      "keywords": "синхронизация файлов обмен"
+      "keywords": "синхронизация файлов обмен",
+      "id": "Syncthing.Syncthing"
     },
     {
       "group": "net",
@@ -472,7 +514,8 @@
       "url": "https://www.mozilla.org/ru/firefox/new/",
       "why": "Получить второй браузер с отдельным профилем и расширениями.",
       "note": "Если нужен только отдельный рабочий профиль, сначала проверьте эту функцию в своём браузере.",
-      "choice": false
+      "choice": false,
+      "id": "Mozilla.Firefox"
     },
     {
       "group": "net",
@@ -492,7 +535,8 @@
       "note": "Самостоятельно организуйте копирование базы и доступ к ней на другом устройстве.",
       "choice": false,
       "source": "https://github.com/keepassxreboot/keepassxc",
-      "keywords": "пароли password"
+      "keywords": "пароли password",
+      "id": "KeePassXCTeam.KeePassXC"
     },
     {
       "group": "net",
@@ -503,7 +547,8 @@
       "note": "Есть бесплатный личный тариф. Перед командным использованием проверьте условия и состав подписки.",
       "choice": false,
       "source": "https://bitwarden.com/pricing/",
-      "keywords": "пароли password"
+      "keywords": "пароли password",
+      "id": "Bitwarden.Bitwarden"
     },
     {
       "group": "input",
@@ -513,7 +558,8 @@
       "why": "Подставлять шаблоны писем, адреса и часто повторяемый текст по сокращению.",
       "note": "Для своих подстановок нужно освоить YAML. Не храните пароли в шаблонах.",
       "choice": false,
-      "source": "https://espanso.org/docs/get-started/"
+      "source": "https://espanso.org/docs/get-started/",
+      "id": "Espanso.Espanso"
     },
     {
       "group": "input",
@@ -523,7 +569,8 @@
       "why": "Передвигать окно и менять размер за любую точку с зажатым Alt.",
       "note": "Для редакторов со своими жестами Alt + мышь задайте исключения.",
       "choice": false,
-      "source": "https://github.com/RamonUnch/AltSnap"
+      "source": "https://github.com/RamonUnch/AltSnap",
+      "id": "AltSnap.AltSnap"
     },
     {
       "group": "input",
@@ -534,7 +581,8 @@
       "note": "У v1 и v2 разный синтаксис. Проверяйте текст скрипта перед запуском.",
       "choice": false,
       "source": "https://github.com/AutoHotkey/AutoHotkey",
-      "keywords": "макросы горячие клавиши"
+      "keywords": "макросы горячие клавиши",
+      "id": "AutoHotkey.AutoHotkey"
     },
     {
       "group": "input",
@@ -544,7 +592,8 @@
       "why": "Назначить клавише разное действие при нажатии и удержании.",
       "note": "Для сложных раскладок нужен файл конфигурации и работающий процесс. Простые переназначения есть в PowerToys.",
       "choice": false,
-      "source": "https://github.com/jtroo/kanata"
+      "source": "https://github.com/jtroo/kanata",
+      "id": "jtroo.kanata_gui"
     },
     {
       "group": "play",
@@ -555,7 +604,8 @@
       "note": "Некоторые игры по-прежнему запускают исходный клиент. Для одного магазина пользы меньше.",
       "choice": false,
       "source": "https://github.com/JosefNemec/Playnite",
-      "keywords": "игры steam epic gog лаунчер"
+      "keywords": "игры steam epic gog лаунчер",
+      "id": "Playnite.Playnite"
     },
     {
       "group": "play",
@@ -566,7 +616,8 @@
       "note": "Для честного сравнения повторите одну сцену при одинаковой нагрузке. Утилита сама не повышает FPS.",
       "choice": false,
       "source": "https://github.com/CXWorld/CapFrameX",
-      "keywords": "игры fps статистика фпс"
+      "keywords": "игры fps статистика фпс",
+      "id": "CXWorld.CapFrameX"
     },
     {
       "group": "dev",
@@ -576,7 +627,8 @@
       "why": "Вести историю изменений, сравнивать версии и работать с репозиториями.",
       "note": "Для скачивания готовых файлов с GitHub устанавливать Git необязательно.",
       "choice": false,
-      "source": "https://gitforwindows.org/"
+      "source": "https://gitforwindows.org/",
+      "id": "Git.Git"
     },
     {
       "group": "dev",
@@ -586,7 +638,8 @@
       "why": "Редактировать проект с навигацией, Git и встроенным терминалом.",
       "note": "Ставьте расширения только под используемые языки и задачи.",
       "choice": false,
-      "source": "https://github.com/microsoft/vscode"
+      "source": "https://github.com/microsoft/vscode",
+      "id": "Microsoft.VisualStudioCode"
     },
     {
       "group": "dev",
@@ -596,7 +649,8 @@
       "why": "Автоматизировать повторяющиеся задачи современными командами PowerShell.",
       "note": "Ставится рядом с Windows PowerShell. У старых модулей может быть другой набор поддерживаемых версий.",
       "choice": false,
-      "source": "https://github.com/PowerShell/PowerShell"
+      "source": "https://github.com/PowerShell/PowerShell",
+      "id": "Microsoft.PowerShell"
     },
     {
       "group": "dev",
@@ -606,7 +660,8 @@
       "why": "Держать несколько командных оболочек во вкладках и разделённых панелях.",
       "note": "На Windows 11 обычно уже есть. Сначала поищите «Терминал» в меню «Пуск».",
       "choice": false,
-      "source": "https://github.com/microsoft/terminal"
+      "source": "https://github.com/microsoft/terminal",
+      "id": "Microsoft.WindowsTerminal"
     },
     {
       "group": "dev",
@@ -615,7 +670,8 @@
       "url": "https://github.com/sharkdp/fd",
       "why": "Искать файлы по шаблону в каталоге проекта из терминала.",
       "note": "По умолчанию игнорирует скрытые файлы и некоторые исключения Git.",
-      "choice": false
+      "choice": false,
+      "id": "sharkdp.fd"
     },
     {
       "group": "dev",
@@ -624,7 +680,8 @@
       "url": "https://github.com/sharkdp/bat",
       "why": "Читать код и конфигурацию с подсветкой синтаксиса в консоли.",
       "note": "Для правок понадобится редактор.",
-      "choice": false
+      "choice": false,
+      "id": "sharkdp.bat"
     },
     {
       "group": "dev",
@@ -633,7 +690,218 @@
       "url": "https://github.com/ajeetdsouza/zoxide",
       "why": "Переходить к частым папкам по части пути.",
       "note": "Нужно один раз подключить инструмент в профиле оболочки.",
-      "choice": false
+      "choice": false,
+      "id": "ajeetdsouza.zoxide"
+    },
+    {
+      "group": "ai",
+      "name": "ChatGPT",
+      "author": "OpenAI",
+      "url": "https://chatgpt.com/download/",
+      "why": "Обсуждать документы и код, работать с файлами и голосом в приложении Windows.",
+      "note": "Для облачных функций нужен интернет. Войдите в свою учётную запись после установки.",
+      "keywords": "чатгпт чат гпт нейросеть",
+      "choice": false,
+      "id": "OpenAI.ChatGPT"
+    },
+    {
+      "group": "ai",
+      "name": "Codex CLI",
+      "author": "OpenAI и участники Codex",
+      "url": "https://developers.openai.com/codex/cli/",
+      "why": "Дать агенту задачу в папке проекта, просмотреть изменения и запустить тесты из терминала.",
+      "note": "При первом запуске войдите в аккаунт и проверьте разрешения для проекта. Установка не включает оплату доступа.",
+      "keywords": "агент кодекс терминал GPT разработка",
+      "choice": false,
+      "id": "OpenAI.Codex"
+    },
+    {
+      "group": "ai",
+      "name": "Ollama",
+      "author": "Команда Ollama",
+      "url": "https://ollama.com/download/windows",
+      "why": "Запускать модели на компьютере и обращаться к локальному API из Python или редактора.",
+      "note": "Нужна Windows 10 22H2 или новее. Для моделей нужно отдельное место. Облачные модели работают удалённо.",
+      "keywords": "локальные модели LLM нейросети офлайн",
+      "choice": false,
+      "id": "Ollama.Ollama",
+      "source": "https://docs.ollama.com/windows"
+    },
+    {
+      "group": "ai",
+      "name": "LM Studio",
+      "author": "Element Labs",
+      "url": "https://lmstudio.ai/download",
+      "why": "Скачать подходящую модель, общаться в окне чата и запускать локальный API без терминала.",
+      "note": "На x64 требуется AVX2. Разработчик рекомендует от 16 ГБ оперативной памяти. Вес модели зависит от варианта.",
+      "keywords": "локальный чат LLM GGUF офлайн",
+      "choice": false,
+      "id": "ElementLabs.LMStudio",
+      "source": "https://lmstudio.ai/docs/app/system-requirements"
+    },
+    {
+      "group": "ai",
+      "name": "Jan",
+      "author": "Команда Jan · Menlo Research",
+      "url": "https://www.jan.ai/download",
+      "why": "Запустить локальную модель в чате с открытым исходным кодом.",
+      "note": "Проверьте системные требования, включая AVX2 для x64. Выберите локальную модель, если нужен режим без сети.",
+      "keywords": "локальные модели нейросети LLM офлайн",
+      "choice": false,
+      "id": "Jan.Jan",
+      "source": "https://docs.jan.ai/desktop/install/windows"
+    },
+    {
+      "group": "ai",
+      "name": "Cursor",
+      "author": "Anysphere",
+      "url": "https://cursor.com/download",
+      "why": "Редактировать проект с подсказками и агентом на основе ИИ.",
+      "note": "Для облачных инструментов нужны учётная запись и доступ к сети. Изучите условия передачи кода и лимиты своего плана.",
+      "keywords": "редактор агент программирование нейросеть",
+      "choice": false,
+      "id": "Anysphere.Cursor",
+      "source": "https://cursor.com/pricing"
+    },
+    {
+      "group": "dev",
+      "name": "uv",
+      "author": "Astral и участники uv",
+      "url": "https://docs.astral.sh/uv/getting-started/installation/",
+      "why": "Создавать окружения, устанавливать Python и фиксировать версии зависимостей проекта.",
+      "note": "Если начинаете с uv, отдельный Python можно установить по запросу самого менеджера.",
+      "keywords": "python питон зависимости окружение venv",
+      "choice": false,
+      "id": "astral-sh.uv",
+      "source": "https://docs.astral.sh/uv/reference/policies/platforms/"
+    },
+    {
+      "group": "dev",
+      "name": "Python 3.14",
+      "author": "Python Software Foundation и сообщество CPython",
+      "url": "https://www.python.org/downloads/windows/",
+      "why": "Запускать скрипты, разрабатывать приложения и обрабатывать данные на Python.",
+      "note": "Уточните версию в проекте. Для некоторых ML-библиотек может понадобиться более ранняя ветка Python.",
+      "keywords": "питон анализ данных скрипты",
+      "choice": false,
+      "id": "Python.Python.3.14"
+    },
+    {
+      "group": "dev",
+      "name": "Ruff",
+      "author": "Astral и участники Ruff",
+      "url": "https://docs.astral.sh/ruff/installation/",
+      "why": "Проверять и форматировать код Python из терминала или редактора.",
+      "note": "Применяйте правила проекта. Перед изменением файлов можно запустить ruff check.",
+      "keywords": "python линтер форматирование",
+      "choice": false,
+      "id": "astral-sh.ruff"
+    },
+    {
+      "group": "dev",
+      "name": "Node.js LTS",
+      "author": "Команда Node.js и OpenJS Foundation",
+      "url": "https://nodejs.org/en/download",
+      "why": "Запускать JavaScript и инструменты сборки, управлять зависимостями через npm.",
+      "note": "Проверьте версию Node.js в проекте. На ОС с истёкшей поддержкой нет гарантии совместимости.",
+      "keywords": "npm веб сайты JavaScript TypeScript",
+      "choice": false,
+      "id": "OpenJS.NodeJS.LTS",
+      "source": "https://github.com/nodejs/node/blob/main/BUILDING.md"
+    },
+    {
+      "group": "dev",
+      "name": "GitHub CLI",
+      "author": "GitHub и участники cli",
+      "url": "https://cli.github.com/",
+      "why": "Работать с GitHub из терминала, создавать запросы на слияние и проверять сборки.",
+      "note": "Для доступа к своим репозиториям нужно пройти вход через gh auth login.",
+      "keywords": "gh git issues pull requests",
+      "choice": false,
+      "id": "GitHub.cli",
+      "source": "https://docs.github.com/en/github-cli/github-cli/quickstart"
+    },
+    {
+      "group": "dev",
+      "name": "GitHub Desktop",
+      "author": "GitHub и участники Desktop",
+      "url": "https://desktop.github.com/download/",
+      "why": "Клонировать репозитории и просматривать изменения перед коммитом в графическом интерфейсе.",
+      "note": "Для приватных репозиториев GitHub потребуется вход в свою учётную запись.",
+      "keywords": "гит гитхаб проекты",
+      "choice": false,
+      "id": "GitHub.GitHubDesktop",
+      "source": "https://github.com/desktop/desktop"
+    },
+    {
+      "group": "dev",
+      "name": "Docker Desktop",
+      "author": "Docker",
+      "url": "https://docs.docker.com/desktop/setup/install/windows-install/",
+      "why": "Поднимать контейнеры с базой данных и приложением для локальной разработки.",
+      "note": "Требуются поддерживаемая Windows и виртуализация. Возможны настройка WSL и перезагрузка. Проверьте лицензию для бизнеса.",
+      "keywords": "контейнеры WSL Linux",
+      "choice": false,
+      "id": "Docker.DockerDesktop",
+      "source": "https://docs.docker.com/subscription-billing/desktop-license/"
+    },
+    {
+      "group": "dev",
+      "name": "Rustup",
+      "author": "Проект Rust",
+      "url": "https://rustup.rs/",
+      "why": "Устанавливать и переключать наборы инструментов Rust, включая Cargo.",
+      "note": "Для сборки под Windows могут потребоваться дополнительные компоненты Visual Studio Build Tools.",
+      "keywords": "rust cargo rustc разработка",
+      "choice": false,
+      "id": "Rustlang.Rustup",
+      "source": "https://www.rust-lang.org/tools/install"
+    },
+    {
+      "group": "dev",
+      "name": "ripgrep",
+      "author": "Andrew Gallant и участники",
+      "url": "https://github.com/BurntSushi/ripgrep",
+      "why": "Искать текст и регулярные выражения сразу во всех файлах проекта.",
+      "note": "Команда rg обычно учитывает исключения Git и пропускает скрытые файлы.",
+      "keywords": "поиск строк код терминал",
+      "choice": false,
+      "id": "BurntSushi.ripgrep.MSVC"
+    },
+    {
+      "group": "dev",
+      "name": "DB Browser for SQLite",
+      "author": "Команда DB4S",
+      "url": "https://sqlitebrowser.org/dl/",
+      "why": "Изучать локальные базы SQLite, выполнять запросы и выгружать таблицы в CSV.",
+      "note": "Перед правкой проверьте копию базы. Открытый файл может использоваться другой программой.",
+      "keywords": "таблица БД данные SQL",
+      "choice": false,
+      "id": "DBBrowserForSQLite.DBBrowserForSQLite",
+      "source": "https://github.com/sqlitebrowser/sqlitebrowser"
+    },
+    {
+      "group": "ai",
+      "name": "Miniforge",
+      "author": "Сообщество conda-forge",
+      "url": "https://github.com/conda-forge/miniforge",
+      "why": "Создавать изолированные окружения для анализа данных и научных библиотек.",
+      "note": "Полезен для проектов на conda. Не смешивайте несколько менеджеров окружений в одном проекте без необходимости.",
+      "keywords": "Python машинное обучение ML conda mamba",
+      "choice": false,
+      "id": "CondaForge.Miniforge3"
+    },
+    {
+      "group": "dev",
+      "name": "Zed",
+      "author": "Zed Industries и участники",
+      "url": "https://zed.dev/download",
+      "why": "Писать код в редакторе с поддержкой совместной работы и ИИ.",
+      "note": "Для Windows проверьте поддержку графики и версию ОС по документации. Сервисы ИИ могут требовать отдельного доступа.",
+      "keywords": "Rust редактор код",
+      "choice": false,
+      "id": "ZedIndustries.Zed",
+      "source": "https://zed.dev/docs/windows"
     }
   ]
 }

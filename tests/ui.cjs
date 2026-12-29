@@ -11,6 +11,8 @@ async function test(){
   page.on('pageerror',e=>errors.push(e.message))
   await page.goto(pathToFileURL(path.join(project,'index.html')).href)
   await page.waitForSelector('#screen',{timeout:3000})
+  assert.equal(await page.locator('#getApp').getAttribute('href',{timeout:1500}),'https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.exe')
+  assert.ok(await page.locator('#getApp').isVisible())
   assert.deepEqual(await page.evaluate(()=>JSON.parse(JSON.stringify(catalog))),catalog)
   await page.locator('details summary').click()
   const cmd=()=>page.locator('#command').innerText()

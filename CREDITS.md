@@ -1,6 +1,6 @@
 # Авторы и источники WinDesk
 
-[Вернуться к подборке](README.md) · [Все 60 утилит с авторами](CATALOG.md) · [Как настроить](SETUP.md)
+[Вернуться к подборке](README.md) · [Все 78 утилит с авторами](CATALOG.md) · [Как настроить](SETUP.md)
 
 Для каждой программы из [каталога](CATALOG.md) первая колонка содержит ссылку на официальный ресурс и имя автора или команды. В третьей колонке приведены ограничения и дополнительные источники. Ниже указаны основные проекты, участники и несколько альтернатив. В дистрибутив WinDesk не включены сторонние установщики, исходники приложений, фирменные обои или готовые темы. Ссылки на участников ведут к спискам самих проектов. Эти списки меняются вместе с разработкой.
 
@@ -50,10 +50,16 @@
 | Пакеты | [UniGetUI](https://github.com/Devolutions/UniGetUI) · Martí Climent, Devolutions и участники | Графический интерфейс управления программами. |
 | Настройки разработчика | [chezmoi](https://www.chezmoi.io/quick-start/) · команда chezmoi | Перенос избранных конфигураций между ПК. |
 
+## Установщик, разработка и ИИ
+
+- Исходные адреса и команды указаны в [каталоге ИИ](CATALOG.md#ai) и [разделе разработки](CATALOG.md#dev). Для каждого пакета с автоматической установкой приведён его ID в WinGet.
+- Microsoft и участники [WinGet](https://github.com/microsoft/winget-cli) публикуют [документацию команды install](https://learn.microsoft.com/en-us/windows/package-manager/winget/install), [коды возврата](https://github.com/microsoft/winget-cli/blob/master/doc/windows/package-manager/winget/returnCodes.md) и [манифесты сообщества](https://github.com/microsoft/winget-pkgs). Состав и версии пакетов со временем меняются.
+- Рекомендации по настройке основаны на документации [рабочих областей VS Code](https://code.visualstudio.com/docs/editing/workspaces/workspaces), [Codex CLI](https://developers.openai.com/codex/cli/), [Ollama для Windows](https://docs.ollama.com/windows) и [требований LM Studio](https://lmstudio.ai/docs/app/system-requirements).
+
 ## Что сделано для WinDesk
 
-- Подборка, макет, пиктограммы-примеры, скрипты, тесты и инструкции подготовлены для [justGoty/WinDesk](https://github.com/justGoty/WinDesk) с помощью OpenAI Codex. Скрипты используют документированные команды Microsoft WinGet и PecoFence CLI. Установщики скачиваются из внешних источников, указанных в интерфейсе и манифестах WinGet.
-- Обои «Закат», «Туман» и «Ночь» генерируются функцией `draw` в [index.html](index.html). Изображения в `assets` экспортированы из этого макета. Пример рабочего стола иллюстративный, с вымышленными именами файлов.
+- Подборка, макет, приложение WinDesk.exe на C# и WPF, скрипты, тесты и инструкции подготовлены для [justGoty/WinDesk](https://github.com/justGoty/WinDesk) с помощью OpenAI Codex. Скрипты используют документированные команды Microsoft WinGet и PecoFence CLI. Установщики скачиваются из внешних источников, указанных в интерфейсе и манифестах WinGet.
+- Обои «Закат», «Туман» и «Ночь» генерируются функцией `draw` в [index.html](index.html). Снимок установщика получен при проверке WPF, снимки каталога и макета сделаны в Chromium. Пример рабочего стола иллюстративный, с вымышленными именами файлов.
 - При проектировании интерфейса использованы принципы [Google Gemini DemoLab](https://github.com/google-gemini/demolab) и текстовые рекомендации библиотеки [21ar/Open UI](https://github.com/21ar/open-ui) для [переключения режима](https://github.com/21ar/open-ui/blob/9cb21bdeb84792eefdb07a08a99145890113c048/guides/references/1775320981/DESIGN.md) и [выбора палитры](https://github.com/21ar/open-ui/blob/9cb21bdeb84792eefdb07a08a99145890113c048/guides/references/1831620286/DESIGN.md). Чужие изображения и видеозаписи из примеров в проект не включались.
 - Интерфейс проверялся с помощью [Playwright](https://github.com/microsoft/playwright) от Microsoft и сообщества. Для работы конфигуратора эта библиотека не нужна.
 

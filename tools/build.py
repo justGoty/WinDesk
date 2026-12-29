@@ -25,7 +25,17 @@ profiles = json.loads(read("profiles.json"))
 items, groups = db["items"], db["groups"]
 if len({x["name"].casefold() for x in items}) != len(items):
     raise ValueError("Duplicate program")
+packages=set()
+urls=set()
 for item in items:
+    wid=item.get("id")
+    if wid is not None:
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*(?:\.[A-Za-z0-9][A-Za-z0-9_-]*)+",wid) or wid.casefold() in packages:
+            raise ValueError(f"Bad or duplicate WinGet ID: {wid}")
+        packages.add(wid.casefold())
+    if item["url"] in urls:
+        raise ValueError("Duplicate import URL: "+item["url"])
+    urls.add(item["url"])
     if item["group"] not in groups or not isinstance(item["choice"], bool):
         raise ValueError(item["name"])
     for key in ("name", "author", "why", "note"):
@@ -35,12 +45,16 @@ for item in items:
         p=urlparse(url)
         if p.scheme != "https" or not p.hostname or p.username or p.password or re.search(r"[\s<>\"'()]",url):
             raise ValueError(url)
+for i in items:
+    if i.get("source") in urls and i.get("source") != i["url"]:
+        raise ValueError("Ambiguous import URL: "+i["source"])
 for app in profiles["apps"].values():
     if app["url"] not in {x["url"] for x in items}:
         raise ValueError(app["name"] + " missing from catalog")
 choices=[x for x in items if x["choice"]]
 doc=[f'# {len(items)} утилит для Windows', '',
-     '[На главную](README.md) · [Скачать каталог с поиском](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.html) · [Авторы и источники](CREDITS.md)', '',
+     '[Скачать WinDesk.exe](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.exe) · [На главную](README.md) · [Каталог с поиском](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.html) · [Авторы и источники](CREDITS.md)', '',
+     f'В WinDesk.exe можно выбрать и установить через WinGet {len(packages)} из {len(items)} программ. Для остальных есть ссылки на ручную установку. Список из WinDesk.html открывается кнопкой «Из списка».', '',
      'Нажмите название для перехода на сайт разработчика, в магазин или репозиторий проекта. В колонке «Перед установкой» собраны ограничения и ссылки на документацию. Выбирайте программы под конкретную задачу.', '',
      'Отбор основан на практической пользе, доступности официальной загрузки, документации и ограничениях. Приоритет у приложений с рабочей бесплатной версией. Это редакционная подборка без лабораторных замеров скорости. На рабочем компьютере проверьте лицензию и требования к версии Windows.', '',
      f'Сверка источников — {db["asOf"]}.', '',
@@ -59,10 +73,11 @@ for key, title in groups.items():
     if not subset:
         raise ValueError(key)
     doc += [f'<a id="{key}"></a>', '',f'## {title}', '',
-            '| Программа и авторы | Задача | Перед установкой |','|---|---|---|']
+            '| Программа и авторы | Задача | Перед установкой | ID в WinGet |','|---|---|---|---|']
     for i in subset:
         link = f' [Подробнее]({i["source"]})' if i.get("source") else ''
-        doc.append(f'| **[{i["name"]}]({i["url"]})**<br>{i["author"]} | {i["why"]} | {i["note"]}{link} |')
+        install='`'+i['id']+'`' if i.get('id') else 'Вручную'
+        doc.append(f'| **[{i["name"]}]({i["url"]})**<br>{i["author"]} | {i["why"]} | {i["note"]}{link} | {install} |')
     doc += ['', '[К разделам](#по-задачам)', '']
 write("CATALOG.md", "\n".join(doc))
 page=read("index.html")
@@ -71,4 +86,4 @@ for variable, obj in (("catalog", profiles),("library",db)):
     if n!=1:
         raise ValueError("Expected one embedded "+variable)
 write("index.html", page)
-print(f"OK: {len(items)} utilities, {len(groups)} groups, {len(choices)} picks")
+print(f"OK: {len(items)} utilities, {len(groups)} groups, {len(choices)} picks, {len(packages)} WinGet IDs")

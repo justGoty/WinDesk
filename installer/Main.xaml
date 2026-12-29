@@ -1,0 +1,197 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="WinDesk  ·  Установка программ" Width="1120" Height="760" MinHeight="565" MinWidth="855"
+    WindowStartupLocation="CenterScreen" Background="#F5F7FA" FontFamily="Segoe UI" FontSize="14" Foreground="#162438"
+    UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="Foreground" Value="#214D9F"/>
+      <Setter Property="BorderBrush" Value="#DAE1EC"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="12,7"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Name="Surface" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".78"/><Setter TargetName="Surface" Property="BorderBrush" Value="#3971E5"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".6"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".48"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#143792"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Bare" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Padding" Value="6,5"/><Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Padding" Value="6,2,0,2"/>
+      <Setter Property="Foreground" Value="#20334A"/>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Height" Value="34"/><Setter Property="Padding" Value="9,4"/>
+      <Setter Property="FontSize" Value="14"/><Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#CCD6E6"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Muted" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#566780"/><Setter Property="FontSize" Value="13"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="Heading" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="18"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Padding" Value="0"/><Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border Name="Row" Background="White" BorderThickness="0,0,0,1" BorderBrush="#E7EBF0" Padding="12,8">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <DataTrigger Binding="{Binding Picked}" Value="True"><Setter TargetName="Row" Property="Background" Value="#EDF4FF"/></DataTrigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="#F0F5FD"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Row" Property="BorderBrush" Value="#3267D7"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Grid Background="#F5F7FA">
+    <Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Border BorderBrush="#DDE3EA" BorderThickness="0,0,0,1" Background="White" Padding="23,0">
+      <DockPanel LastChildFill="False">
+        <Grid Width="30" Height="28" VerticalAlignment="Center">
+          <Border Width="13" Background="#193354" CornerRadius="3,0,0,3" HorizontalAlignment="Left"/>
+          <Border Width="14" Height="12" Background="#2A65DF" CornerRadius="0,3,0,0" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+          <Border Width="14" Height="13" Background="#6495FE" CornerRadius="0,0,3,0" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+        </Grid>
+        <TextBlock Text="WinDesk" Margin="10,0,0,1" FontSize="23" FontWeight="Bold" VerticalAlignment="Center"/>
+        <TextBlock Text="0.3" Margin="9,4,0,0" Foreground="#5E7292" VerticalAlignment="Center"/>
+        <Button Name="Help" DockPanel.Dock="Right" VerticalAlignment="Center" Content="Инструкция" Style="{StaticResource Bare}"/>
+        <Button Name="History" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,12,0" Content="Журнал" Style="{StaticResource Bare}"/>
+        <Button Name="Import" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,12,0" Content="Из списка" ToolTip="Добавить программы из TXT, сохранённого в WinDesk.html" Style="{StaticResource Bare}"/>
+        <TextBlock Name="SourceStatus" DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="13" Margin="0,0,14,0" Foreground="#53687D"/>
+      </DockPanel>
+    </Border>
+    <Grid Grid.Row="1" Margin="20,17,20,20">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="18"/><ColumnDefinition Width="322"/></Grid.ColumnDefinitions>
+      <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,12">
+          <TextBlock Text="Программы" FontSize="23" FontWeight="SemiBold"/>
+          <TextBlock Name="Found" Foreground="#5B6E86" Margin="10,0,0,0" VerticalAlignment="Center"/>
+          <CheckBox Name="OnlySelected" Content="Только выбранные" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        </DockPanel>
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="203"/></Grid.ColumnDefinitions>
+          <Border CornerRadius="7" Background="White" BorderBrush="#CED8E6" BorderThickness="1" Margin="0,0,10,0" Padding="9,0">
+            <DockPanel>
+              <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" Foreground="#60728B" VerticalAlignment="Center" Margin="0,0,9,0"/>
+              <Grid>
+                <TextBlock Name="Watermark" Text="Поиск по задаче или названию" Foreground="#63738B" VerticalAlignment="Center" IsHitTestVisible="False" TextTrimming="CharacterEllipsis"/>
+                <TextBox Name="Find" AutomationProperties.Name="Поиск программ" BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center"/>
+              </Grid>
+            </DockPanel>
+          </Border>
+          <ComboBox Grid.Column="1" Name="Category" AutomationProperties.Name="Категория"/>
+        </Grid>
+        <WrapPanel Name="Presets" Grid.Row="2" Margin="0,0,0,9" ToolTip="Наборы добавляют программы к выбору. Уберите галочки, которые не нужны.">
+          <Button Name="BasePreset" Content="+ Базовые" Margin="0,0,6,3"/>
+          <Button Name="WorkPreset" Content="+ Офис" Margin="0,0,6,3"/>
+          <Button Name="DevPreset" Content="+ Код" Margin="0,0,6,3"/>
+          <Button Name="AiPreset" Content="+ ИИ" Margin="0,0,6,3"/>
+          <Button Name="PlayPreset" Content="+ Игры" Margin="0,0,6,3"/>
+        </WrapPanel>
+        <Border Grid.Row="3" BorderBrush="#DEE4EC" Background="White" BorderThickness="1" CornerRadius="10" Padding="1,6">
+          <Grid>
+            <ListBox Name="Programs" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Программы" VirtualizingPanel.IsVirtualizing="True">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Grid ToolTipService.ShowDuration="30000" ToolTip="{Binding Details}">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <CheckBox IsChecked="{Binding Picked,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Automatic}" HorizontalContentAlignment="Stretch" VerticalAlignment="Center" AutomationProperties.Name="{Binding name}" Padding="8,2,1,2">
+                      <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Height="32" Width="32" Margin="0,0,6,0" CornerRadius="8" Background="{Binding Tint}" VerticalAlignment="Center">
+                          <TextBlock Text="{Binding Monogram}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontWeight="SemiBold" FontSize="13"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                          <TextBlock Text="{Binding name}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis"/>
+                          <TextBlock Foreground="#53657D" FontSize="13" Text="{Binding why}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                          <TextBlock Text="{Binding Status}" Foreground="#2252AB" FontSize="12" TextTrimming="CharacterEllipsis">
+                            <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers></Style></TextBlock.Style>
+                          </TextBlock>
+                        </StackPanel>
+                      </Grid>
+                    </CheckBox>
+                    <Button Grid.Column="1" Margin="4,0,0,0" VerticalAlignment="Center" Tag="{Binding url}" Content="{Binding ActionLabel}" Style="{StaticResource Bare}" ToolTip="{Binding Info}"/>
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock Name="Empty" Visibility="Collapsed" Text="Нет подходящих программ" Style="{StaticResource Muted}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+          </Grid>
+        </Border>
+      </Grid>
+      <Border Grid.Column="2" CornerRadius="12" Background="White" BorderBrush="#DBE2EC" BorderThickness="1" Padding="17,15">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+              <DockPanel>
+                <TextBlock Name="YourSet" Style="{StaticResource Heading}" Text="Выбрано 0"/>
+                <Button Name="Clear" HorizontalAlignment="Right" Content="Сбросить" Style="{StaticResource Bare}"/>
+              </DockPanel>
+              <TextBlock Name="Summary" Style="{StaticResource Muted}" MaxHeight="57" Margin="0,6,6,0" TextTrimming="CharacterEllipsis"/>
+              <Separator Margin="0,16,5,14" Background="#E2E8F0"/>
+              <StackPanel Name="Tweaks" Margin="0,0,5,0">
+                <TextBlock Text="Настройки" Style="{StaticResource Heading}" Margin="0,0,0,9"/>
+                <CheckBox Name="Extensions" Margin="0,3" Content="Показывать расширения файлов" ToolTip="В Проводнике Windows текущего пользователя"/>
+                <CheckBox Name="Dark" Margin="0,3" Content="Тёмная тема Windows" ToolTip="Изменить тему системы и приложений для текущего пользователя"/>
+                <CheckBox Name="Workspace" Margin="0,3" Content="Папка проекта для VS Code" ToolTip="Документы\WinDesk\Playground. Два примера кода и параметры редактора только для этой папки."/>
+                <CheckBox Name="Tiles" Margin="0,3" Content="Запустить и настроить PecoFence" ToolTip="Создать группы «Работа» и «Проекты». Программа может включить автозапуск и скрыть значки Windows."/>
+                <TextBlock Name="TileNote" Text="Группы «Работа» и «Проекты». PecoFence может включить автозапуск и скрыть значки Windows." Style="{StaticResource Muted}" Margin="0,4" Visibility="Collapsed"/>
+                <TextBlock Text="Обои рабочего стола" FontWeight="SemiBold" Margin="0,12,0,6"/>
+                <ComboBox Name="Wall" SelectedIndex="0" AutomationProperties.Name="Обои рабочего стола">
+                  <ComboBoxItem>Оставить текущие</ComboBoxItem>
+                  <ComboBoxItem>Закат</ComboBoxItem>
+                  <ComboBoxItem>Туман</ComboBoxItem>
+                  <ComboBoxItem>Ночь</ComboBoxItem>
+                </ComboBox>
+                <Border Name="Landscape" Visibility="Collapsed" CornerRadius="7" Height="68" Margin="0,8,0,0"/>
+                <TextBlock Text="Параметры изменятся только по галочкам. Для входа в сервисы и выбора моделей потребуется ваше участие." Style="{StaticResource Muted}" Margin="0,12,0,0"/>
+              </StackPanel>
+            </StackPanel>
+          </ScrollViewer>
+          <StackPanel Grid.Row="1">
+            <Separator Background="#E0E6F0" Margin="0,10,0,10"/>
+            <TextBlock Name="Message" Text="Отметьте программы или выберите набор." TextWrapping="Wrap" FontSize="13" Foreground="#3B506D" MaxHeight="61" TextTrimming="WordEllipsis" Margin="0,0,0,10"/>
+            <ProgressBar Name="Progress" Height="6" Visibility="Collapsed" Margin="0,0,0,12" Foreground="#245CD1"/>
+            <CheckBox Name="Agree" HorizontalContentAlignment="Stretch" Margin="0,0,0,12" VerticalContentAlignment="Top">
+              <TextBlock TextWrapping="Wrap" FontSize="13" Text="Принимаю условия WinGet и выбранных программ. Условия доступны на сайтах авторов."/>
+            </CheckBox>
+            <Button Name="Install" Content="Установить и настроить" Background="#225BD0" Foreground="White" FontSize="15" MinHeight="44" BorderThickness="0" IsEnabled="False"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Border Name="LogView" Grid.ColumnSpan="3" Visibility="Collapsed" Background="White" BorderBrush="#DDE4EE" BorderThickness="1" Padding="18" CornerRadius="11">
+        <DockPanel>
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,15"><TextBlock Text="Журнал сеанса" Style="{StaticResource Heading}"/><Button Name="Back" HorizontalAlignment="Right" Content="К списку программ"/></DockPanel>
+          <TextBox Name="Log" BorderThickness="0" Foreground="#253D5B" Background="#F4F7FB" Padding="14" TextWrapping="Wrap" IsReadOnly="True" VerticalScrollBarVisibility="Auto"/>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

@@ -1,10 +1,34 @@
 # WinDesk
 
-**60 утилит для Windows в 11 категориях.** Выбери программы под свои задачи, настрой рабочий стол или просто скачай обои. У каждой программы есть ссылка на официальный источник, имя разработчика и пояснение, когда она полезна.
+**[Скачать WinDesk.exe для Windows](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.exe)** · [Все программы](CATALOG.md) · [Инструкция и откат](SETUP.md) · [Авторы](CREDITS.md) · [Версии и SHA-256](https://github.com/justGoty/WinDesk/releases/latest)
 
-**[Открыть каталог на GitHub](CATALOG.md)** · **[Скачать WinDesk.html](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.html)** · [Весь набор ZIP](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.zip) · [Инструкция](SETUP.md) · [Авторы и источники](CREDITS.md)
+Выбери программы и настройки в одном окне. **WinDesk установит через WinGet 75 из 78 программ на выбор.** Для RustyFiles, FreeFileSync и uBlock Origin есть кнопки перехода к автору. Сторонние установщики в сборку не входят.
 
-[![Пример рабочего стола с доком, группами ярлыков и подборкой загрузок](assets/preview.png)](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.html)
+1. Запусти **WinDesk.exe** под своей учётной записью. Терминал не нужен.
+2. Отметь программы или добавь один из пяти наборов. Галочки можно снять. Справа выбери, что настроить.
+3. Проверь список, ознакомься с условиями выбранных программ и подтверди их. Нажми **«Установить и настроить»**. Ход установки виден в окне и в журнале.
+
+Рассчитано на Windows 11 и Windows 10 22H2 x64 с [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/). Для загрузки нужен интернет. **EXE без цифровой подписи.** Windows может показать предупреждение или запрос прав администратора. Для проверки файла смотри [инструкцию](SETUP.md).
+
+[![Окно WinDesk с программами для разработки и дополнительными настройками](assets/installer.png)](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.exe)
+
+## Быстрый выбор в WinDesk.exe
+
+| Кнопка | Какие программы добавятся |
+|---|---|
+| Базовые | 7-Zip, Everything, PowerToys, LocalSend |
+| Офис | LibreOffice, SumatraPDF, NAPS2, PDFsam Basic |
+| Код | Git, VS Code, Windows Terminal, GitHub CLI, Node.js LTS, uv |
+| ИИ | ChatGPT, Codex CLI, Ollama, uv |
+| Игры | Playnite, CapFrameX, OBS Studio |
+
+Наборы складываются без повторов. Чтобы после выбора набора увидеть остальные программы, сними «Только выбранные» или начни поиск. «Сбросить» очищает выбор. WinDesk пропускает приложения, которые WinGet распознал как установленные.
+
+**Для программирования** можно добавить Python, Ruff, Rustup, Docker Desktop, Zed или GitHub Desktop. Галочка «Папка проекта для VS Code» создаст отдельный проект с примерами на Python и JavaScript, настройками отступов и рекомендациями расширений. [Подробнее о разработке](CATALOG.md#dev).
+
+**Для локального ИИ** выбери Ollama для терминала или LM Studio либо Jan для работы в окне. Модель подбирается отдельно с учётом памяти компьютера. Для облачных сервисов нужно войти в свой аккаунт. WinDesk не запрашивает ключи и не оформляет подписки. [ИИ и модели](CATALOG.md#ai).
+
+**Для рабочего стола** можно включить тёмную тему и показ расширений, установить обои, создать две группы в PecoFence. По умолчанию ничего не выбрано. Для некоторых приложений потребуется пройти первый запуск.
 
 ## Найти программу под задачу
 
@@ -20,9 +44,10 @@
 | [Браузер и пароли](CATALOG.md#net) | KeePassXC для локальной базы, Bitwarden для нескольких устройств |
 | [Горячие клавиши и автоматизация](CATALOG.md#input) | Espanso для шаблонов текста, AltSnap для управления окнами |
 | [Игры](CATALOG.md#play) | Playnite для общей библиотеки, CapFrameX для анализа плавности |
-| [Разработка](CATALOG.md#dev) | Git, VS Code, PowerShell, Terminal и консольные утилиты |
+| [Разработка](CATALOG.md#dev) | Git, VS Code, Python, инструменты GitHub и терминала |
+| [ИИ и модели](CATALOG.md#ai) | ChatGPT и Codex CLI, локальные модели в Ollama, LM Studio или Jan |
 
-**Хочешь собрать свой список?** Скачай [WinDesk.html](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.html), открой его в браузере и перейди в «Каталог». Введи «сканы», «яркость» или «резервная копия». Нажми «В список» рядом с нужными программами, затем «Скачать список». Получишь текстовый файл со ссылками, авторами и ограничениями. Для просмотра и выбора программ PowerShell не нужен.
+**Хочешь собрать свой список?** Скачай [WinDesk.html](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.html), открой его в браузере и перейди в «Каталог». Введи «сканы», «яркость» или «резервная копия». Нажми «В список» рядом с нужными программами, затем «Скачать список». Получишь текстовый файл со ссылками, авторами и ограничениями. Перенеси файл на нужный ПК и открой кнопкой «Из списка» в WinDesk.exe. Программа добавит знакомые ей ссылки в выбор. Проверь галочки перед установкой.
 
 <details>
 <summary>Как выглядит поиск в каталоге</summary>
@@ -31,49 +56,22 @@
 
 </details>
 
-## Как получить такой рабочий стол
+## Как оформить рабочий стол
+
+[![Пример рабочего стола с доком, группами ярлыков и подборкой загрузок](assets/preview.png)](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.html)
 
 1. **Обои.** Выбери [Закат](https://raw.githubusercontent.com/justGoty/WinDesk/main/assets/sunset.png), [Туман](https://raw.githubusercontent.com/justGoty/WinDesk/main/assets/mist.png) или [Ночь](https://raw.githubusercontent.com/justGoty/WinDesk/main/assets/night.png). Сохрани PNG и назначь фоном через правую кнопку мыши.
 2. **Файлы и док.** Установи [RustyFiles](https://rustyfiles.com/). В настройках Dock and desktop включи док и **Use Windows’ own desktop**, чтобы плитки оставались видны поверх рабочего стола Windows.
-3. **Плитки.** Установи [PecoFence](https://pecofence.jiang.jp/ru/), создай группы «Работа» и «Проекты» и перетащи туда ярлыки. Для свежих файлов добавь умную папку с загрузками за семь дней.
+3. **Плитки.** В WinDesk.exe выбери «Запустить и настроить PecoFence». После создания групп «Работа» и «Проекты» перетащи туда ярлыки. Для свежих файлов добавь умную папку с загрузками за семь дней.
 
 На картинке пример раскладки. Расположение ярлыков и вид дока настраиваются вручную. Для этих трёх шагов терминал не нужен.
 
-## Приложения в готовых профилях
+## Ещё способы использования
 
-Нажми название для перехода к официальной загрузке. Можно установить только то, что пригодится.
-
-| Программа | Для чего | Автор или команда |
-|---|---|---|
-| [RustyFiles](https://rustyfiles.com/) | Файловый менеджер с вкладками, доком и предпросмотром | [Özer Güzel](https://github.com/gelenmedya/rustyfiles) |
-| [PecoFence](https://pecofence.jiang.jp/ru/) | Прозрачные группы ярлыков, вкладки и папки на рабочем столе | [Dayuan Jiang](https://github.com/DayuanJiang/PecoFence) |
-| [Everything](https://www.voidtools.com/downloads/) | Поиск файлов и папок по имени | [David Carpenter, voidtools](https://www.voidtools.com/about/) |
-| [7-Zip](https://www.7-zip.org/download.html) | Распаковка и создание архивов | [Igor Pavlov](https://www.7-zip.org/) |
-| [PowerToys](https://learn.microsoft.com/ru-ru/windows/powertoys/install) | Зоны окон, запуск набора приложений и массовое переименование | [Microsoft и сообщество](https://github.com/microsoft/PowerToys) |
-| [LocalSend](https://localsend.org/download?os=windows) | Передача файлов между телефоном и ПК в одной сети | [Tien Nam Do и сообщество](https://github.com/localsend/localsend) |
-| [Git for Windows](https://git-scm.com/install/windows) | Контроль версий | [Git for Windows](https://github.com/git-for-windows/git) |
-| [Visual Studio Code](https://code.visualstudio.com/download) | Редактор кода | [Microsoft и участники Code – OSS](https://github.com/microsoft/vscode) |
-| [PowerShell 7](https://github.com/PowerShell/PowerShell/releases/latest) | Автоматизация и скрипты | [Microsoft и сообщество](https://github.com/PowerShell/PowerShell) |
-| [Windows Terminal](https://apps.microsoft.com/detail/9n0dx20hk701) | Терминал с вкладками и профилями | [Microsoft и сообщество](https://github.com/microsoft/terminal) |
-
-[Все 60 программ и ограничения](CATALOG.md) · [Другие проекты и авторы](CREDITS.md#more)
-
-## Три готовые подборки
-
-| Профиль | Что входит |
-|---|---|
-| Игры | RustyFiles, PecoFence, Everything и 7-Zip |
-| Работа | Всё из «Игр» плюс PowerToys и LocalSend |
-| Код | Всё из «Работы» плюс Git, VS Code, PowerShell 7 и Windows Terminal |
-
-Открой скачанный **WinDesk.html** в браузере. Меняй профиль и цвета, снимай лишние галочки. Кнопка «Скачать список» сохранит выбранные ссылки и имена авторов в обычном текстовом файле. Архив содержит конфигуратор, обои, документацию и дополнительные скрипты. Установщики программ загружаются у разработчиков.
-
-## Если хочется автоматизации
-
-Распакуй [WinDesk.zip](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.zip) и открой `Start.cmd` для просмотра плана. Скрипты умеют пропускать обнаруженные программы, ставить выбранные через WinGet и создавать группы в запущенном PecoFence. RustyFiles устанавливается вручную. Изменения требуют отдельного действия с `-Apply`. См. [команды и откат](SETUP.md).
-
-Для автоматического применения нужна Windows x64, Windows PowerShell 5.1 или PowerShell 7 и современный WinGet. Для Windows 11 с PecoFence ориентируйся на 22H2 и новее. Перед установкой проверь требования на странице конкретного приложения. Сам конфигуратор работает в современном браузере.
+- [Скачать WinDesk.html](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.html) для просмотра каталога в браузере, сохранения списка TXT и выбора обоев. Вкладка «Рабочий стол» показывает три примера раскладки. Сам HTML ничего не устанавливает.
+- [Скачать весь набор ZIP](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.zip) с EXE, каталогом, обоями, исходниками и дополнительными скриптами PowerShell. `Start.cmd` показывает план классического профиля, команды применения приведены в [инструкции](SETUP.md).
+- [Собрать из исходников и запустить проверки](SETUP.md#build). В релизе проверены выбор, обработка ответов WinGet и сборка очереди. Реальная установка всех пакетов на чистой Windows не проверялась.
 
 ---
 
-WinDesk — независимая подборка. Права на программы и торговые марки принадлежат их владельцам. [Кому принадлежит каждый проект и что использовано в WinDesk](CREDITS.md).
+WinDesk — независимая подборка. Права на приложения и торговые марки принадлежат их владельцам. [Разработчики и источники](CREDITS.md).
