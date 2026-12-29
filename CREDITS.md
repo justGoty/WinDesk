@@ -1,8 +1,8 @@
 # Авторы и источники WinDesk
 
-[Вернуться к подборке](README.md) · [Как настроить](SETUP.md)
+[Вернуться к подборке](README.md) · [Все 60 утилит с авторами](CATALOG.md) · [Как настроить](SETUP.md)
 
-Каталог даёт ссылки на проекты их авторов. В дистрибутив WinDesk не включены сторонние установщики, исходники приложений, фирменные обои или готовые темы. Ссылки на участников ведут к спискам самих проектов. Эти списки меняются вместе с разработкой.
+Для каждой программы из [каталога](CATALOG.md) первая колонка содержит ссылку на официальный ресурс и имя автора или команды. В третьей колонке приведены ограничения и дополнительные источники. Ниже указаны основные проекты, участники и несколько альтернатив. В дистрибутив WinDesk не включены сторонние установщики, исходники приложений, фирменные обои или готовые темы. Ссылки на участников ведут к спискам самих проектов. Эти списки меняются вместе с разработкой.
 
 ## Основной набор
 
@@ -22,14 +22,14 @@
 
 <a id="more"></a>
 
-## Дополнительные утилиты
+## Дополнительные утилиты и альтернативы
 
 Выбирай по одной для каждой задачи. Эти проекты перечислены для знакомства и не входят в автоматическую установку. Условия распространения и коммерческого использования смотри у авторов.
 
 | Задача | Проект и авторы | Когда пригодится |
 |---|---|---|
 | Виджеты | [Rainmeter](https://www.rainmeter.net/) · [команда Rainmeter](https://github.com/rainmeter/rainmeter) | Часы, погода и показатели ПК. [Управление темами и игровой режим](https://docs.rainmeter.net/manual/user-interface/manage/). |
-| Живые обои | [Lively Wallpaper](https://github.com/rocksdanister/lively) · rocksdanister и участники | Анимированный фон с паузой в полноэкранных приложениях. |
+| Живые обои | [Lively Wallpaper](https://github.com/lively-community/lively) · rocksdanister и участники | Анимированный фон с паузой в полноэкранных приложениях. |
 | Другая оболочка | [Seelen UI](https://github.com/eythaann/Seelen-UI) · eythaann и команда Seelen | Альтернативный док и панель. Сначала выключи старый док. |
 | Панель виджетов | [YASB](https://github.com/amnweb/yasb) · amnweb и участники | Настраиваемая строка состояния. [Требования к установке](https://docs.yasb.dev/latest/installation.html). |
 | Плитки | [Fences](https://www.stardock.com/products/fences/) · Stardock | Коммерческий вариант группировки значков. |
@@ -40,14 +40,14 @@
 | Раскладка окон | [GlazeWM](https://github.com/glzr-io/glazewm) · glzr.io и участники | Автоматическое размещение окон с клавиатурным управлением. |
 | Раскладка для опытных | [komorebi](https://github.com/LGUG2Z/komorebi) · LGUG2Z и участники | Гибкая раскладка на Rust. Проверь условия для работы в компании. |
 | Снимки экрана | [ShareX](https://getsharex.com/) · [команда ShareX](https://github.com/ShareX/ShareX) | Захват областей, подписи и локальное сохранение. Проверь настройки отправки файлов. |
-| Шаблоны текста | [Espanso](https://github.com/espanso/espanso) · команда Espanso | Раскрытие коротких фраз в шаблоны писем и ответов. |
+| Шаблоны текста | [Espanso](https://github.com/espanso/espanso) · Federico Terzi и команда Espanso | Раскрытие коротких фраз в шаблоны писем и ответов. |
 | Горячие клавиши | [AutoHotkey](https://github.com/AutoHotkey/AutoHotkey) · команда AutoHotkey | Сочетания для отдельных приложений Windows. |
 | Сценарии с окнами | [Power Automate Desktop](https://learn.microsoft.com/en-us/power-automate/desktop-flows/introduction) · Microsoft | Повторяющиеся действия с формами, файлами и таблицами. |
 | Автозагрузка | [Autoruns](https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns) · Microsoft Sysinternals | Просмотр источников запуска программ. |
 | Дубликаты | [Czkawka](https://github.com/qarmin/czkawka) · qarmin и участники | Поиск одинаковых файлов. Перед удалением проверь содержимое и копии. |
 | Терминал | [fd](https://github.com/sharkdp/fd) и [bat](https://github.com/sharkdp/bat) · David Peter и участники | Поиск и просмотр текста. |
 | Переход по папкам | [zoxide](https://github.com/ajeetdsouza/zoxide) · Ajeet D'Souza и участники | Быстрый переход к частым каталогам. |
-| Пакеты | [UniGetUI](https://github.com/Devolutions/UniGetUI) · Devolutions и участники | Графический интерфейс управления программами. |
+| Пакеты | [UniGetUI](https://github.com/Devolutions/UniGetUI) · Martí Climent, Devolutions и участники | Графический интерфейс управления программами. |
 | Настройки разработчика | [chezmoi](https://www.chezmoi.io/quick-start/) · команда chezmoi | Перенос избранных конфигураций между ПК. |
 
 ## Что сделано для WinDesk

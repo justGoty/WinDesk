@@ -1,10 +1,35 @@
 # WinDesk
 
-Собери удобный рабочий стол Windows 10 или 11. Выбери обои, разложи ярлыки по группам и оставь в доке только нужные программы.
+**60 утилит для Windows в 11 категориях.** Выбери программы под свои задачи, настрой рабочий стол или просто скачай обои. У каждой программы есть ссылка на официальный источник, имя разработчика и пояснение, когда она полезна.
 
-**[Скачать конфигуратор](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.html)** · [Весь набор ZIP](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.zip) · [Инструкция](SETUP.md) · [Авторы и источники](CREDITS.md)
+**[Открыть каталог на GitHub](CATALOG.md)** · **[Скачать WinDesk.html](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.html)** · [Весь набор ZIP](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.zip) · [Инструкция](SETUP.md) · [Авторы и источники](CREDITS.md)
 
 [![Пример рабочего стола с доком, группами ярлыков и подборкой загрузок](assets/preview.png)](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.html)
+
+## Найти программу под задачу
+
+| Задача | С чего начать |
+|---|---|
+| [Рабочий стол и окна](CATALOG.md#desk) | PecoFence для групп ярлыков, PowerToys для раскладки окон |
+| [Файлы и поиск](CATALOG.md#files) | Everything для поиска по именам, QuickLook для просмотра по пробелу |
+| [Мониторы и ноутбуки](CATALOG.md#hardware) | Twinkle Tray для яркости, Little Big Mouse для разных экранов |
+| [Офис, сканы и PDF](CATALOG.md#work) | NAPS2 для сканирования с распознаванием, PDFsam Basic для сборки документов |
+| [Фото, видео и звук](CATALOG.md#media) | ShareX для снимков с пометками, OBS для записи, HandBrake для сжатия |
+| [Место на диске и диагностика](CATALOG.md#care) | WizTree для поиска больших файлов, CrystalDiskInfo для статуса накопителей |
+| [Передача и резервные копии](CATALOG.md#storage) | LocalSend для телефона и ПК, KopiaUI для версий файлов |
+| [Браузер и пароли](CATALOG.md#net) | KeePassXC для локальной базы, Bitwarden для нескольких устройств |
+| [Горячие клавиши и автоматизация](CATALOG.md#input) | Espanso для шаблонов текста, AltSnap для управления окнами |
+| [Игры](CATALOG.md#play) | Playnite для общей библиотеки, CapFrameX для анализа плавности |
+| [Разработка](CATALOG.md#dev) | Git, VS Code, PowerShell, Terminal и консольные утилиты |
+
+**Хочешь собрать свой список?** Скачай [WinDesk.html](https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.html), открой его в браузере и перейди в «Каталог». Введи «сканы», «яркость» или «резервная копия». Нажми «В список» рядом с нужными программами, затем «Скачать список». Получишь текстовый файл со ссылками, авторами и ограничениями. Для просмотра и выбора программ PowerShell не нужен.
+
+<details>
+<summary>Как выглядит поиск в каталоге</summary>
+
+![Поиск по названию и задаче, фильтры, авторы, ограничения и официальные ссылки](assets/catalog.png)
+
+</details>
 
 ## Как получить такой рабочий стол
 
@@ -14,7 +39,7 @@
 
 На картинке пример раскладки. Расположение ярлыков и вид дока настраиваются вручную. Для этих трёх шагов терминал не нужен.
 
-## Каталог программ
+## Приложения в готовых профилях
 
 Нажми название для перехода к официальной загрузке. Можно установить только то, что пригодится.
 
@@ -31,7 +56,7 @@
 | [PowerShell 7](https://github.com/PowerShell/PowerShell/releases/latest) | Автоматизация и скрипты | [Microsoft и сообщество](https://github.com/PowerShell/PowerShell) |
 | [Windows Terminal](https://apps.microsoft.com/detail/9n0dx20hk701) | Терминал с вкладками и профилями | [Microsoft и сообщество](https://github.com/microsoft/terminal) |
 
-**[Ещё утилиты и альтернативы](CREDITS.md#more)** — виджеты, живые обои, снимки экрана, текстовые шаблоны и автоматическая раскладка окон.
+[Все 60 программ и ограничения](CATALOG.md) · [Другие проекты и авторы](CREDITS.md#more)
 
 ## Три готовые подборки
 

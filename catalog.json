@@ -1,0 +1,639 @@
+{
+  "asOf": "2026-12-29",
+  "groups": {
+    "desk": "Рабочий стол",
+    "files": "Файлы и поиск",
+    "work": "Документы и учёба",
+    "hardware": "Мониторы и ноутбуки",
+    "media": "Фото, звук и видео",
+    "care": "Диагностика ПК",
+    "storage": "Передача и копии",
+    "net": "Браузер и пароли",
+    "input": "Ввод и автоматизация",
+    "play": "Игры",
+    "dev": "Разработка"
+  },
+  "items": [
+    {
+      "group": "desk",
+      "name": "PowerToys",
+      "author": "Microsoft и сообщество",
+      "url": "https://learn.microsoft.com/ru-ru/windows/powertoys/install",
+      "why": "Разделить экран в пропорции 60/40 и запускать нужный комплект окон.",
+      "note": "Для двух равных окон хватит Win + стрелка. В PowerToys включайте только нужные модули.",
+      "choice": true,
+      "source": "https://learn.microsoft.com/en-us/windows/powertoys/fancyzones",
+      "keywords": "FancyZones Workspaces окна рабочие области"
+    },
+    {
+      "group": "desk",
+      "name": "PecoFence",
+      "author": "Dayuan Jiang и участники",
+      "url": "https://pecofence.jiang.jp/ru/",
+      "why": "Собрать ярлыки в группы и показывать недавние файлы в умной папке.",
+      "note": "Бесплатно. Настройкам нужен WebView2, а в Windows 11 требуется 22H2 или новее.",
+      "choice": true,
+      "source": "https://github.com/DayuanJiang/PecoFence",
+      "keywords": "значки иконки плитки папки группировка"
+    },
+    {
+      "group": "desk",
+      "name": "RustyFiles",
+      "author": "Özer Güzel и участники",
+      "url": "https://rustyfiles.com/",
+      "why": "Работать в двух панелях, смотреть файлы по пробелу и добавить док.",
+      "note": "Начните с обычного запуска. Если используете PecoFence, оставьте рабочий стол Windows.",
+      "choice": false,
+      "source": "https://rustyfiles.com/features",
+      "keywords": "проводник растик панели док explorer"
+    },
+    {
+      "group": "desk",
+      "name": "Auto Dark Mode",
+      "author": "Команда AutoDarkMode",
+      "url": "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/releases/latest",
+      "why": "Переключать светлую и тёмную тему по расписанию с паузой на время игры.",
+      "note": "Для Windows 10 нужна версия 22H2. Если тема всегда одна, программа не нужна.",
+      "choice": false,
+      "source": "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode",
+      "keywords": "светлая тёмная тема оформление"
+    },
+    {
+      "group": "desk",
+      "name": "Rainmeter",
+      "author": "Команда Rainmeter",
+      "url": "https://www.rainmeter.net/",
+      "why": "Добавить часы, статистику и свои виджеты на рабочий стол.",
+      "note": "Потребуется подобрать оформление. Для игр можно настроить выгрузку виджетов.",
+      "choice": false,
+      "source": "https://docs.rainmeter.net/manual/user-interface/manage/"
+    },
+    {
+      "group": "desk",
+      "name": "Lively Wallpaper",
+      "author": "rocksdanister и участники Lively",
+      "url": "https://github.com/lively-community/lively",
+      "why": "Использовать ролики и анимацию как фон рабочего стола.",
+      "note": "Проверьте автоматическую паузу в игре. На батарее статичный фон экономнее.",
+      "choice": false
+    },
+    {
+      "group": "desk",
+      "name": "Seelen UI",
+      "author": "eythaann и команда Seelen",
+      "url": "https://github.com/eythaann/Seelen-UI",
+      "why": "Поменять док, панель и размещение окон одной оболочкой.",
+      "note": "Требуются Edge и WebView2. Лучше выбрать один док.",
+      "choice": false
+    },
+    {
+      "group": "desk",
+      "name": "GlazeWM",
+      "author": "glzr.io и участники",
+      "url": "https://github.com/glzr-io/glazewm",
+      "why": "Размещать окна автоматически и перемещаться по ним с клавиатуры.",
+      "note": "Потребуется привыкнуть к сочетаниям. Alt + Пробел может быть занят лаунчером.",
+      "choice": false,
+      "source": "https://github.com/glzr-io/glazewm/blob/main/resources/assets/sample-config.yaml"
+    },
+    {
+      "group": "files",
+      "name": "Everything",
+      "author": "David Carpenter · voidtools",
+      "url": "https://www.voidtools.com/downloads/",
+      "why": "Найти файл по части имени на большом диске.",
+      "note": "Основной сценарий — имена и пути. Для поиска внутри документов проверьте индексацию содержимого.",
+      "choice": true,
+      "source": "https://www.voidtools.com/faq/",
+      "keywords": "поиск по имени файлы"
+    },
+    {
+      "group": "files",
+      "name": "7-Zip",
+      "author": "Igor Pavlov",
+      "url": "https://www.7-zip.org/download.html",
+      "why": "Создать архив 7z, разделить его на тома или распаковать разные форматы.",
+      "note": "Для обычного ZIP часто достаточно встроенной распаковки Windows.",
+      "choice": true,
+      "source": "https://www.7-zip.org/",
+      "keywords": "архиватор rar zip"
+    },
+    {
+      "group": "files",
+      "name": "QuickLook",
+      "author": "Команда QL-Win",
+      "url": "https://github.com/QL-Win/QuickLook/releases/latest",
+      "why": "Посмотреть выбранный в Проводнике файл нажатием пробела.",
+      "note": "При включённом DirectLook в RustyFiles второй предпросмотр обычно лишний.",
+      "choice": false,
+      "source": "https://github.com/QL-Win/QuickLook",
+      "keywords": "предпросмотр пробел"
+    },
+    {
+      "group": "files",
+      "name": "Flow Launcher",
+      "author": "Команда Flow Launcher",
+      "url": "https://www.flowlauncher.com/",
+      "why": "Открывать приложения, папки и команды с клавиатуры. Подключается к Everything.",
+      "note": "Выберите один лаунчер для Alt + Пробел. Уточните источник поиска в плагине Explorer.",
+      "choice": false,
+      "source": "https://github.com/Flow-Launcher/docs/blob/main/plugin-explorer.md",
+      "keywords": "лаунчер быстрый запуск поиск"
+    },
+    {
+      "group": "files",
+      "name": "Czkawka",
+      "author": "qarmin и участники",
+      "url": "https://github.com/qarmin/czkawka/releases/latest",
+      "why": "Найти повторные файлы или похожие фото в нескольких папках.",
+      "note": "Похожие снимки могут оказаться разными кадрами. Сравните результаты перед удалением.",
+      "choice": false,
+      "source": "https://github.com/qarmin/czkawka"
+    },
+    {
+      "group": "work",
+      "name": "LibreOffice",
+      "author": "The Document Foundation и сообщество",
+      "url": "https://www.libreoffice.org/download/",
+      "why": "Работать с таблицами, текстом и презентациями без подписки на офисный пакет.",
+      "note": "Сложные документы Microsoft Office могут потребовать правок. Перед отправкой сверьте оформление.",
+      "choice": true,
+      "source": "https://help.libreoffice.org/latest/en-US/text/shared/guide/ms_import_export_limitations.html",
+      "keywords": "Word Excel xlsx docx pptx офис аналог"
+    },
+    {
+      "group": "work",
+      "name": "SumatraPDF",
+      "author": "Krzysztof J. Kowalczyk и соавторы",
+      "url": "https://www.sumatrapdfreader.org/download-free-pdf-viewer",
+      "why": "Читать PDF, EPUB и DjVu. Есть портативная версия.",
+      "note": "Для редких PDF подойдёт браузер. Для разделения страниц удобнее PDFsam Basic.",
+      "choice": false,
+      "source": "https://github.com/sumatrapdfreader/sumatrapdf",
+      "keywords": "пдф читалка книги"
+    },
+    {
+      "group": "work",
+      "name": "NAPS2",
+      "author": "Ben Olden-Cooligan и участники",
+      "url": "https://www.naps2.com/download",
+      "why": "Сканировать сразу в PDF или добавить поиск по тексту к готовым сканам.",
+      "note": "Бесплатно, в том числе для бизнеса. Сначала скачайте языки распознавания.",
+      "choice": true,
+      "source": "https://www.naps2.com/doc/ocr",
+      "keywords": "сканы сканер распознавание OCR текст"
+    },
+    {
+      "group": "work",
+      "name": "PDFsam Basic",
+      "author": "Sober Lemur и сообщество",
+      "url": "https://pdfsam.org/download-pdfsam-basic/",
+      "why": "Объединять, поворачивать, разделять PDF и извлекать страницы локально.",
+      "note": "Выберите бесплатную Basic. Для распознавания отсканированного текста лучше NAPS2.",
+      "choice": false,
+      "source": "https://pdfsam.org/about/",
+      "keywords": "пдф разделить объединить"
+    },
+    {
+      "group": "work",
+      "name": "Zotero",
+      "author": "Digital Scholar и сообщество",
+      "url": "https://www.zotero.org/download/",
+      "why": "Собирать источники и вставлять ссылки и библиографию в научные тексты.",
+      "note": "Для хранения больших вложений онлайн проверьте лимит синхронизации.",
+      "choice": false,
+      "source": "https://www.zotero.org/"
+    },
+    {
+      "group": "work",
+      "name": "Obsidian",
+      "author": "Команда Obsidian",
+      "url": "https://obsidian.md/download",
+      "why": "Вести базу заметок в локальных Markdown-файлах и связывать записи.",
+      "note": "Само приложение бесплатно. Фирменная синхронизация между устройствами оплачивается отдельно.",
+      "choice": false,
+      "source": "https://obsidian.md/license",
+      "keywords": "заметки база знаний"
+    },
+    {
+      "group": "work",
+      "name": "Joplin",
+      "author": "Laurent Cozic и участники Joplin",
+      "url": "https://joplinapp.org/help/install/",
+      "why": "Хранить заметки, списки и вложения в блокнотах. Есть портативная версия Windows.",
+      "note": "Для синхронизации потребуется выбрать хранилище. Joplin Cloud — отдельная услуга.",
+      "choice": false,
+      "source": "https://joplinapp.org/"
+    },
+    {
+      "group": "hardware",
+      "name": "Twinkle Tray",
+      "author": "Xander Frangos",
+      "url": "https://github.com/xanderfrangos/twinkle-tray/releases/latest",
+      "why": "Менять яркость внешних мониторов в трее без кнопок на корпусе.",
+      "note": "Нужна поддержка DDC/CI монитором и цепочкой подключения. На ноутбуке сначала проверьте штатные клавиши.",
+      "choice": true,
+      "source": "https://github.com/xanderfrangos/twinkle-tray",
+      "keywords": "яркость монитор экраны"
+    },
+    {
+      "group": "hardware",
+      "name": "Little Big Mouse",
+      "author": "Mathieu Grenet · mgth",
+      "url": "https://github.com/mgth/LittleBigMouse/releases/latest",
+      "why": "Исправить скачки курсора между экранами с разной плотностью пикселей.",
+      "note": "Для актуального выпуска нужен .NET 10 Runtime x64. При одинаковых экранах сначала выровняйте их в Windows.",
+      "choice": false,
+      "source": "https://github.com/mgth/LittleBigMouse",
+      "keywords": "несколько мониторов мышь"
+    },
+    {
+      "group": "hardware",
+      "name": "G-Helper",
+      "author": "Serge · seerge",
+      "url": "https://github.com/seerge/g-helper/releases/latest",
+      "why": "Менять профиль питания и порог заряда на поддерживаемых ноутбуках ASUS.",
+      "note": "Только для совместимых моделей. Перед настройкой проверьте пересечения с фирменными программами.",
+      "choice": false,
+      "source": "https://github.com/seerge/g-helper/wiki/FAQ"
+    },
+    {
+      "group": "hardware",
+      "name": "Stretchly",
+      "author": "Jan Hovancik и участники",
+      "url": "https://github.com/hovancik/stretchly/releases/latest",
+      "why": "Планировать короткие и длинные перерывы за компьютером.",
+      "note": "При режиме «Не беспокоить» напоминания могут приостанавливаться.",
+      "choice": false,
+      "source": "https://github.com/hovancik/stretchly"
+    },
+    {
+      "group": "media",
+      "name": "ShareX",
+      "author": "Команда ShareX",
+      "url": "https://getsharex.com/",
+      "why": "Делать серию снимков с пометками, скрытием деталей и шаблоном имени.",
+      "note": "Для простого снимка хватит Win + Shift + S. Для личных документов отключите действия загрузки.",
+      "choice": true,
+      "source": "https://github.com/ShareX/ShareX",
+      "keywords": "скриншот снимок экрана"
+    },
+    {
+      "group": "media",
+      "name": "ImageGlass Classic",
+      "author": "Dương Diệu Pháp",
+      "url": "https://imageglass.org/download",
+      "why": "Просматривать RAW, HEIC, AVIF и другие форматы в одном окне.",
+      "note": "Classic бесплатна и для бизнеса. Дополнительные функции для презентаций есть в Pro.",
+      "choice": false,
+      "source": "https://imageglass.org/license?type=classic",
+      "keywords": "картинки просмотр фото"
+    },
+    {
+      "group": "media",
+      "name": "Paint.NET",
+      "author": "Rick Brewster · dotPDN",
+      "url": "https://www.getpaint.net/download.html",
+      "why": "Обрезать изображение, работать со слоями и разметить скриншот.",
+      "note": "На сайте есть бесплатная версия. Проверьте требования к процессору, в частности AVX2 для x64.",
+      "choice": false,
+      "keywords": "редактор фото слои"
+    },
+    {
+      "group": "media",
+      "name": "Krita",
+      "author": "Krita Foundation и участники KDE",
+      "url": "https://krita.org/en/download/",
+      "why": "Рисовать с графическим планшетом, кистями и слоями.",
+      "note": "Для быстрой обрезки снимка проще штатные «Фотографии».",
+      "choice": false
+    },
+    {
+      "group": "media",
+      "name": "VLC",
+      "author": "VideoLAN и участники",
+      "url": "https://www.videolan.org/vlc/download-windows.html",
+      "why": "Открывать локальные видео, диски и потоки. Настраивать задержку субтитров.",
+      "note": "Для тяжёлого видео без аппаратного декодирования потребуется запас мощности процессора.",
+      "choice": false,
+      "source": "https://docs.videolan.me/vlc-user/en/lore/vlc/about.html"
+    },
+    {
+      "group": "media",
+      "name": "HandBrake",
+      "author": "The HandBrake Team",
+      "url": "https://handbrake.fr/downloads.php",
+      "why": "Уменьшить размер записи для телефона или публикации, выбрать формат и разрешение.",
+      "note": "Видеоряд перекодируется. До проверки качества сохраните исходник.",
+      "choice": false,
+      "source": "https://handbrake.fr/"
+    },
+    {
+      "group": "media",
+      "name": "OBS Studio",
+      "author": "Lain и команда OBS",
+      "url": "https://obsproject.com/download",
+      "why": "Записать экран, веб-камеру и микрофон с отдельными сценами.",
+      "note": "Нагрузка зависит от кодировщика и разрешения. Сделайте пробную запись со звуком.",
+      "choice": false,
+      "source": "https://obsproject.com/kb/system-requirements",
+      "keywords": "запись экрана стрим трансляция"
+    },
+    {
+      "group": "media",
+      "name": "Audacity",
+      "author": "Команда Audacity и участники",
+      "url": "https://www.audacityteam.org/download/windows/",
+      "why": "Обрезать запись речи, свести дорожки и убрать отдельные шумы.",
+      "note": "Для короткой голосовой заметки достаточно штатной записи звука.",
+      "choice": false,
+      "keywords": "запись звука микрофон аудиоредактор"
+    },
+    {
+      "group": "media",
+      "name": "EarTrumpet",
+      "author": "File-New-Project и участники",
+      "url": "https://github.com/File-New-Project/EarTrumpet",
+      "why": "Управлять громкостью отдельных приложений из трея.",
+      "note": "Сначала попробуйте встроенный микшер Windows, если меняете громкость лишь изредка.",
+      "choice": false,
+      "keywords": "микшер аудио звук"
+    },
+    {
+      "group": "care",
+      "name": "WizTree",
+      "author": "Antibody Software",
+      "url": "https://diskanalyzer.com/download",
+      "why": "Сразу увидеть, какие крупные папки и файлы заняли системный диск.",
+      "note": "Бесплатно для личного использования. Удалять системные файлы по размеру опасно.",
+      "choice": true,
+      "source": "https://diskanalyzer.com/",
+      "keywords": "размер папок кончилось место что занимает диск"
+    },
+    {
+      "group": "care",
+      "name": "CrystalDiskInfo",
+      "author": "hiyohiyo · Crystal Dew World",
+      "url": "https://crystalmark.info/en/download/",
+      "why": "Проверить показания SMART диска. В каталоге выберите CrystalDiskInfo Standard Edition.",
+      "note": "Некоторые USB-переходники и RAID-контроллеры не передают данные. Хороший статус не гарантирует сохранность файлов.",
+      "choice": false,
+      "source": "https://crystalmark.info/en/software/crystaldiskinfo/",
+      "keywords": "здоровье диска SSD HDD"
+    },
+    {
+      "group": "care",
+      "name": "HWiNFO",
+      "author": "Martin Malík · REALiX",
+      "url": "https://www.hwinfo.com/download/",
+      "why": "Проверить температуры, нагрузку и частоты компонентов под нагрузкой.",
+      "note": "Бесплатная редакция предназначена для некоммерческого использования.",
+      "choice": false,
+      "keywords": "температура датчики нагрев"
+    },
+    {
+      "group": "care",
+      "name": "Autoruns",
+      "author": "Microsoft Sysinternals",
+      "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns",
+      "why": "Проверить дополнительные источники автозагрузки и повторные записи.",
+      "note": "Начните с вкладки автозагрузки в диспетчере задач. В Autoruns проверьте назначение записи до изменений.",
+      "choice": false
+    },
+    {
+      "group": "care",
+      "name": "UniGetUI",
+      "author": "Martí Climent, Devolutions и участники",
+      "url": "https://devolutions.net/download-center/unigetui/",
+      "why": "Смотреть доступные обновления программ из разных каталогов в одном окне.",
+      "note": "Результат зависит от источников пакетов. Если уже пользуетесь WinGet, попробуйте команду winget upgrade.",
+      "choice": false,
+      "source": "https://github.com/Devolutions/UniGetUI"
+    },
+    {
+      "group": "storage",
+      "name": "LocalSend",
+      "author": "Tien Nam Do и сообщество",
+      "url": "https://localsend.org/download?os=windows",
+      "why": "Отправить файлы на телефон или другой ПК без загрузки в облачную папку.",
+      "note": "Оба устройства должны видеть друг друга в локальной сети. Гостевой Wi-Fi может изолировать клиентов.",
+      "choice": true,
+      "source": "https://localsend.org/",
+      "keywords": "Передача по wifi wi-fi Android iOS телефон фотографии"
+    },
+    {
+      "group": "storage",
+      "name": "KopiaUI",
+      "author": "Команда Kopia",
+      "url": "https://kopia.io/docs/installation/",
+      "why": "Сохранять версии документов и фото по расписанию на другой носитель.",
+      "note": "Пароль хранилища нужен для восстановления. Проверьте возврат файла из копии.",
+      "choice": false,
+      "source": "https://kopia.io/docs/faqs/",
+      "keywords": "бэкап бекап backup резервная копия восстановление история"
+    },
+    {
+      "group": "storage",
+      "name": "Veeam Agent Free",
+      "author": "Veeam Software",
+      "url": "https://www.veeam.com/products/free/microsoft-windows",
+      "why": "Сделать образ компьютера перед переустановкой или переносом на новый диск.",
+      "note": "В бесплатной редакции одно задание. Подготовьте носитель восстановления и отдельный диск для копии.",
+      "choice": false,
+      "source": "https://helpcenter.veeam.com/docs/agentforwindows/userguide/scheduled_backup_job.html",
+      "keywords": "образ диска бэкап резервная копия backup"
+    },
+    {
+      "group": "storage",
+      "name": "FreeFileSync",
+      "author": "Zenju и участники",
+      "url": "https://freefilesync.org/download.php",
+      "why": "Сравнить две папки и просмотреть направления изменений перед синхронизацией.",
+      "note": "Бесплатная стандартная редакция для личного использования. Проверьте направление копирования и удаления.",
+      "choice": false,
+      "source": "https://freefilesync.org/faq.php",
+      "keywords": "бэкап backup резервная копия"
+    },
+    {
+      "group": "storage",
+      "name": "Syncthing",
+      "author": "Команда Syncthing",
+      "url": "https://syncthing.net/downloads/",
+      "why": "Синхронизировать выбранные папки между устройствами без общего облачного диска.",
+      "note": "Удаления тоже синхронизируются. Для восстановления храните отдельную резервную копию.",
+      "choice": false,
+      "source": "https://docs.syncthing.net/users/faq.html",
+      "keywords": "синхронизация файлов обмен"
+    },
+    {
+      "group": "net",
+      "name": "Firefox",
+      "author": "Mozilla и участники",
+      "url": "https://www.mozilla.org/ru/firefox/new/",
+      "why": "Получить второй браузер с отдельным профилем и расширениями.",
+      "note": "Если нужен только отдельный рабочий профиль, сначала проверьте эту функцию в своём браузере.",
+      "choice": false
+    },
+    {
+      "group": "net",
+      "name": "uBlock Origin",
+      "author": "Raymond Hill и участники",
+      "url": "https://addons.mozilla.org/ru/firefox/addon/ublock-origin/",
+      "why": "Использовать фильтрацию рекламы и трекеров в Firefox.",
+      "note": "Ссылка ведёт на расширение для Firefox. Фильтры иногда мешают работе сайта.",
+      "choice": false
+    },
+    {
+      "group": "net",
+      "name": "KeePassXC",
+      "author": "Команда KeePassXC",
+      "url": "https://keepassxc.org/download/",
+      "why": "Хранить пароли в локальной базе. Есть портативная версия для Windows.",
+      "note": "Самостоятельно организуйте копирование базы и доступ к ней на другом устройстве.",
+      "choice": false,
+      "source": "https://github.com/keepassxreboot/keepassxc",
+      "keywords": "пароли password"
+    },
+    {
+      "group": "net",
+      "name": "Bitwarden",
+      "author": "Bitwarden и сообщество",
+      "url": "https://bitwarden.com/download/",
+      "why": "Пользоваться менеджером паролей на телефоне, ПК и в браузере.",
+      "note": "Есть бесплатный личный тариф. Перед командным использованием проверьте условия и состав подписки.",
+      "choice": false,
+      "source": "https://bitwarden.com/pricing/",
+      "keywords": "пароли password"
+    },
+    {
+      "group": "input",
+      "name": "Espanso",
+      "author": "Federico Terzi и команда Espanso",
+      "url": "https://espanso.org/docs/install/win/",
+      "why": "Подставлять шаблоны писем, адреса и часто повторяемый текст по сокращению.",
+      "note": "Для своих подстановок нужно освоить YAML. Не храните пароли в шаблонах.",
+      "choice": false,
+      "source": "https://espanso.org/docs/get-started/"
+    },
+    {
+      "group": "input",
+      "name": "AltSnap",
+      "author": "RamonUnch, на основе AltDrag Стефана Сундина",
+      "url": "https://github.com/RamonUnch/AltSnap/releases/latest",
+      "why": "Передвигать окно и менять размер за любую точку с зажатым Alt.",
+      "note": "Для редакторов со своими жестами Alt + мышь задайте исключения.",
+      "choice": false,
+      "source": "https://github.com/RamonUnch/AltSnap"
+    },
+    {
+      "group": "input",
+      "name": "AutoHotkey v2",
+      "author": "Команда AutoHotkey",
+      "url": "https://www.autohotkey.com/",
+      "why": "Создавать сочетания клавиш и небольшие сценарии для определённой программы.",
+      "note": "У v1 и v2 разный синтаксис. Проверяйте текст скрипта перед запуском.",
+      "choice": false,
+      "source": "https://github.com/AutoHotkey/AutoHotkey",
+      "keywords": "макросы горячие клавиши"
+    },
+    {
+      "group": "input",
+      "name": "Kanata",
+      "author": "jtroo и участники",
+      "url": "https://github.com/jtroo/kanata/releases/latest",
+      "why": "Назначить клавише разное действие при нажатии и удержании.",
+      "note": "Для сложных раскладок нужен файл конфигурации и работающий процесс. Простые переназначения есть в PowerToys.",
+      "choice": false,
+      "source": "https://github.com/jtroo/kanata"
+    },
+    {
+      "group": "play",
+      "name": "Playnite",
+      "author": "Josef Němec и участники",
+      "url": "https://playnite.link/",
+      "why": "Объединить библиотеки нескольких игровых магазинов в одном интерфейсе.",
+      "note": "Некоторые игры по-прежнему запускают исходный клиент. Для одного магазина пользы меньше.",
+      "choice": false,
+      "source": "https://github.com/JosefNemec/Playnite",
+      "keywords": "игры steam epic gog лаунчер"
+    },
+    {
+      "group": "play",
+      "name": "CapFrameX",
+      "author": "CXWorld и команда CapFrameX",
+      "url": "https://www.capframex.com/download",
+      "why": "Записать время кадров и сравнить плавность до и после изменения настроек.",
+      "note": "Для честного сравнения повторите одну сцену при одинаковой нагрузке. Утилита сама не повышает FPS.",
+      "choice": false,
+      "source": "https://github.com/CXWorld/CapFrameX",
+      "keywords": "игры fps статистика фпс"
+    },
+    {
+      "group": "dev",
+      "name": "Git for Windows",
+      "author": "Команда Git for Windows и сообщество Git",
+      "url": "https://git-scm.com/install/windows",
+      "why": "Вести историю изменений, сравнивать версии и работать с репозиториями.",
+      "note": "Для скачивания готовых файлов с GitHub устанавливать Git необязательно.",
+      "choice": false,
+      "source": "https://gitforwindows.org/"
+    },
+    {
+      "group": "dev",
+      "name": "Visual Studio Code",
+      "author": "Microsoft и сообщество Code – OSS",
+      "url": "https://code.visualstudio.com/download",
+      "why": "Редактировать проект с навигацией, Git и встроенным терминалом.",
+      "note": "Ставьте расширения только под используемые языки и задачи.",
+      "choice": false,
+      "source": "https://github.com/microsoft/vscode"
+    },
+    {
+      "group": "dev",
+      "name": "PowerShell 7",
+      "author": "Microsoft и сообщество PowerShell",
+      "url": "https://github.com/PowerShell/PowerShell/releases/latest",
+      "why": "Автоматизировать повторяющиеся задачи современными командами PowerShell.",
+      "note": "Ставится рядом с Windows PowerShell. У старых модулей может быть другой набор поддерживаемых версий.",
+      "choice": false,
+      "source": "https://github.com/PowerShell/PowerShell"
+    },
+    {
+      "group": "dev",
+      "name": "Windows Terminal",
+      "author": "Microsoft и сообщество Windows Terminal",
+      "url": "https://apps.microsoft.com/detail/9n0dx20hk701",
+      "why": "Держать несколько командных оболочек во вкладках и разделённых панелях.",
+      "note": "На Windows 11 обычно уже есть. Сначала поищите «Терминал» в меню «Пуск».",
+      "choice": false,
+      "source": "https://github.com/microsoft/terminal"
+    },
+    {
+      "group": "dev",
+      "name": "fd",
+      "author": "David Peter и участники",
+      "url": "https://github.com/sharkdp/fd",
+      "why": "Искать файлы по шаблону в каталоге проекта из терминала.",
+      "note": "По умолчанию игнорирует скрытые файлы и некоторые исключения Git.",
+      "choice": false
+    },
+    {
+      "group": "dev",
+      "name": "bat",
+      "author": "David Peter и участники",
+      "url": "https://github.com/sharkdp/bat",
+      "why": "Читать код и конфигурацию с подсветкой синтаксиса в консоли.",
+      "note": "Для правок понадобится редактор.",
+      "choice": false
+    },
+    {
+      "group": "dev",
+      "name": "zoxide",
+      "author": "Ajeet D’Souza и участники",
+      "url": "https://github.com/ajeetdsouza/zoxide",
+      "why": "Переходить к частым папкам по части пути.",
+      "note": "Нужно один раз подключить инструмент в профиле оболочки.",
+      "choice": false
+    }
+  ]
+}
