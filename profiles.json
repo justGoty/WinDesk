@@ -1,0 +1,120 @@
+{
+  "profiles": {
+    "Work": {
+      "apps": [
+        "Files",
+        "Tiles",
+        "Search",
+        "Zip",
+        "Zones",
+        "Share"
+      ],
+      "groups": [
+        "Работа",
+        "Проекты"
+      ]
+    },
+    "Dev": {
+      "apps": [
+        "Files",
+        "Tiles",
+        "Search",
+        "Zip",
+        "Zones",
+        "Share",
+        "Git",
+        "Code",
+        "Shell",
+        "Terminal"
+      ],
+      "groups": [
+        "Код",
+        "Проекты"
+      ]
+    },
+    "Play": {
+      "apps": [
+        "Files",
+        "Tiles",
+        "Search",
+        "Zip"
+      ],
+      "groups": [
+        "Игры",
+        "Связь"
+      ]
+    }
+  },
+  "apps": {
+    "Files": {
+      "name": "RustyFiles",
+      "id": null,
+      "match": "^rusty\\s*files(\\s|$)",
+      "url": "https://rustyfiles.com/",
+      "author": "Özer Güzel (gelenmedya)"
+    },
+    "Tiles": {
+      "name": "PecoFence",
+      "id": "DayuanJiang.PecoFence",
+      "match": "^PecoFence(\\s|$)",
+      "url": "https://pecofence.jiang.jp/ru/",
+      "author": "Dayuan Jiang"
+    },
+    "Search": {
+      "name": "Everything",
+      "id": "voidtools.Everything",
+      "match": "^Everything(\\s|$)",
+      "url": "https://www.voidtools.com/downloads/",
+      "author": "David Carpenter · voidtools"
+    },
+    "Zip": {
+      "name": "7-Zip",
+      "id": "7zip.7zip",
+      "match": "^7-Zip(?:\\s+\\d|$)",
+      "url": "https://www.7-zip.org/download.html",
+      "author": "Igor Pavlov"
+    },
+    "Zones": {
+      "name": "PowerToys",
+      "id": "Microsoft.PowerToys",
+      "match": "^(Microsoft )?PowerToys(\\s|$)",
+      "url": "https://learn.microsoft.com/ru-ru/windows/powertoys/install",
+      "author": "Microsoft и участники PowerToys"
+    },
+    "Share": {
+      "name": "LocalSend",
+      "id": "LocalSend.LocalSend",
+      "match": "^LocalSend(\\s|$)",
+      "url": "https://localsend.org/download?os=windows",
+      "author": "Tien Nam Do и участники LocalSend"
+    },
+    "Git": {
+      "name": "Git",
+      "id": "Git.Git",
+      "match": "^Git( [0-9]| version |$)",
+      "url": "https://git-scm.com/install/windows",
+      "author": "Git for Windows и сообщество Git"
+    },
+    "Code": {
+      "name": "VS Code",
+      "id": "Microsoft.VisualStudioCode",
+      "match": "^Microsoft Visual Studio Code( \\(|$)",
+      "url": "https://code.visualstudio.com/download",
+      "author": "Microsoft и участники Code – OSS"
+    },
+    "Shell": {
+      "name": "PowerShell 7",
+      "id": "Microsoft.PowerShell",
+      "match": "^PowerShell 7([. -]|$)",
+      "url": "https://github.com/PowerShell/PowerShell/releases/latest",
+      "author": "Microsoft и участники PowerShell"
+    },
+    "Terminal": {
+      "name": "Windows Terminal",
+      "id": "Microsoft.WindowsTerminal",
+      "match": "^(Microsoft )?Windows Terminal$",
+      "url": "https://apps.microsoft.com/detail/9n0dx20hk701",
+      "author": "Microsoft и участники Windows Terminal"
+    }
+  }
+}

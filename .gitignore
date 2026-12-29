@@ -1,0 +1,11 @@
+*.log
+*.zip
+*.exe
+*.msi
+.env
+.env.*
+.local/
+state/
+Peco-*.json
+desktop.ini
+Thumbs.db

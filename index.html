@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>WinDesk · Настройка рабочего стола</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#191e23;background:#f6f7f8;font:15px/1.45 'Segoe UI Variable','Segoe UI',system-ui,sans-serif;--muted:#606871;--line:#dfe3e6;--ink:#1d2630;--blue:#245ad1}
+body{margin:0}button,input{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:550;padding:9px 13px;border-radius:9px;transition:background .15s,box-shadow .15s}
+button:hover{background:#e6e9ed}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #2c75eb;outline-offset:3px}input{accent-color:#2159c8}
+svg{width:1.28em;height:1.28em;flex:none;display:block}
+header,main{width:min(92vw,1710px);margin:auto}
+header,.row,.brand,.left,.tools,.control,.pal,.intro,.line{display:flex;align-items:center}
+header,.row,.control,.intro{justify-content:space-between}
+.brand{font-size:23px;font-weight:690;letter-spacing:-.9px;gap:10px}
+.brand svg{height:31px;width:33px}.brand small{font-size:12px;letter-spacing:.1px;font-weight:600;color:var(--muted);background:#e8ebee;padding:2px 6px;border-radius:5px;margin-left:2px}
+header{height:83px;border-bottom:1px solid var(--line);margin-bottom:30px}
+#help{font-size:14px;padding-right:8px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,25vw,370px);gap:clamp(24px,3vw,55px);align-items:start}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,2.1vw,36px);font-weight:620;letter-spacing:-1px;line-height:1.16}h2{font-size:20px;letter-spacing:-.5px;font-weight:650}p{color:var(--muted)}
+.intro{gap:16px;flex-wrap:wrap;margin-bottom:19px;min-height:44px}
+.segments{display:flex;padding:4px;background:#e6eaed;border-radius:12px;gap:2px}
+.segments button{color:#535d68;padding:8px 16px;font-size:14px;line-height:1.4;border-radius:9px}
+.segments button[aria-pressed=true]{background:white;color:#101823;box-shadow:0 1px 5px #1f32431c}
+#screen{position:relative;container-type:inline-size;overflow:hidden;width:100%;aspect-ratio:16/9;border-radius:16px;isolation:isolate;color:#fff;background:#233e51;box-shadow:0 8px 18px -8px #132d4f42,0 1px 1px #0f172a15}
+canvas{display:block;width:100%;height:100%}
+#zoom{position:absolute;right:1.5%;bottom:3%;z-index:2;background:#09142380;color:white;padding:8px;border-radius:50%}#zoom:hover{background:#091423cf}
+body.focus{overflow:hidden}.focus #screen{position:fixed;inset:0;margin:auto;z-index:3;width:min(100vw,177.7778vh);height:auto;max-height:100vh;box-shadow:0 0 0 100vmax #0f151d;border-radius:0}
+.glass{background:linear-gradient(125deg,#0b1c34a8,#11213e61);border:.09cqw solid #ffffff3b;border-radius:1.36cqw;box-shadow:inset 0 1px 0 #ffffff17,0 .6cqw 1cqw #0a162f26;backdrop-filter:blur(16px) saturate(115%)}
+.tile{position:absolute;top:4.7%;left:2.55%;width:21.5%;padding:1.13cqw 1.03cqw 1cqw;letter-spacing:0;text-shadow:0 1px 2px #122c4499}
+.tile:nth-child(2){top:28.8%}.tile:nth-child(3){left:auto;right:2.55%;width:21.5%}
+.title{font-size:1.3cqw;font-weight:570;line-height:1.2}
+.ellipsis{font-size:1.1cqw;letter-spacing:.07em;color:#ffffffcf}
+.icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:1.15cqw -.55cqw .15cqw}
+.shortcut{display:grid;justify-items:center;gap:.45cqw;min-width:0;font-size:1.01cqw;white-space:nowrap;line-height:1.2}
+.shortcut svg{width:3.64cqw;height:3.64cqw;filter:drop-shadow(0 .15cqw .17cqw #0003)}
+.file{display:flex;align-items:center;gap:.74cqw;font-size:1.06cqw;margin-top:.94cqw}.file svg{width:2.3cqw;height:2.3cqw}.file span{margin-left:auto;color:#ffffffc9;font-size:.95cqw}
+.dock{display:flex;position:absolute;left:50%;bottom:2.9%;transform:translateX(-50%);align-items:center;gap:1.02cqw;padding:.6cqw 1cqw;background:#12243c97;box-shadow:0 .4cqw 2cqw #0b0e2338,inset 0 1px 1px #ffffff30}
+.dock svg{width:3.4cqw;height:3.4cqw;filter:drop-shadow(0 .15cqw .14cqw #07132233)}.dock i{width:1px;height:2.55cqw;background:#ffffff45;margin:0 .14cqw}
+.control{margin:19px 0 8px;gap:12px;flex-wrap:wrap}
+.pal{gap:12px;font-weight:580;font-size:14px}.pal span{margin-right:4px}
+.tone{height:27px;width:27px;box-shadow:inset 0 0 0 1px #0001;border-radius:50%;padding:0}
+.tone[aria-pressed=true]{outline:2px solid #243b55;outline-offset:3px}
+.tone:focus-visible{outline:3px solid #2c75eb;outline-offset:4px}
+#save{font-size:14px;border:1px solid #ced5db;padding:8px 13px;background:#fff}#save:hover{background:#edf1f8}
+.note{font-size:13px;line-height:1.5;max-width:76ch}
+aside{background:white;border:1px solid var(--line);border-radius:16px;padding:20px 21px 16px}
+aside .row{margin-bottom:4px}#reset{color:var(--blue);font-size:13px;padding:5px 6px}
+aside p{font-size:13px}.list{margin:12px 0 0}
+.list label{display:flex;align-items:center;gap:13px;min-height:64px;border-top:1px solid #edf0f2;font-size:15px;font-weight:590;cursor:pointer}
+.list label:hover{color:var(--blue)}.list label:has(input:not(:checked)){color:#5d6672}.list label:has(input:not(:checked))>svg{filter:grayscale(1);opacity:.57}
+.list label>svg{width:33px;height:33px}.list input{margin:0 1px 0 auto;width:17px;height:17px;flex:none}.list small{display:block;font-size:12.5px;font-weight:400;color:#596473}
+#apps:has(.appRow:nth-child(8)) label{min-height:54px}
+#apps:has(.appRow:nth-child(8)) label>svg{width:29px;height:29px}
+#count{font-size:13px;font-weight:600;color:#526174;white-space:nowrap;margin-right:8px}
+.command{border-top:1px solid var(--line);padding-top:20px;margin-top:27px;margin-bottom:30px}
+.command h2{font-size:17px;margin-bottom:9px;letter-spacing:-.15px}
+.line{background:#19232e;color:#f5f7fc;gap:14px;border-radius:12px;padding:11px 12px 11px 20px;min-height:65px}
+.line svg{color:#a7c7fc}code{font:14px/1.6 'Cascadia Mono',Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+.line button{color:white;background:#344351;font-size:13.5px;margin-left:auto;border:1px solid #475767}
+.line button svg{color:inherit}.line button:hover{background:#4b6176}
+.command p{margin-top:9px;font-size:13px}
+dialog{color:inherit;background:white;width:min(92vw,545px);border:0;box-shadow:0 20px 50px #10223128;border-radius:16px;padding:25px}dialog::backdrop{background:#111c3075;backdrop-filter:blur(5px)}
+dialog p,li{margin:14px 0}dialog code{font-size:13.5px;color:#2453a2}ol{padding-left:22px}a{color:var(--blue)}
+[hidden]{display:none!important}
+@media(min-width:1780px){.list label{min-height:74px}#apps:has(.appRow:nth-child(8)) label{min-height:63px}aside{padding:25px 26px}.control{margin:26px 0 14px}}
+@media(max-width:1190px){.layout{gap:20px;grid-template-columns:minmax(0,1fr) 294px}.segments button{padding:8px 11px}.list label{min-height:58px}.intro{gap:12px}aside{padding:16px}h2{font-size:18px}}
+@media(max-width:980px){header,main{width:93%}.layout{grid-template-columns:1fr;gap:22px}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}header{height:66px;margin-bottom:21px}}
+@media(max-width:640px){.brand{font-size:20px}.brand svg{width:27px}.brand small{font-size:11px}#help{font-size:13px;padding:8px 0}.intro{margin-bottom:12px}.segments{width:100%}.segments button{flex:1;padding:8px 3px;font-size:13px;gap:6px}#screen{border-radius:11px}#zoom{padding:6px;font-size:12px}.control{margin:15px 0 11px;gap:9px}.pal{gap:10px;font-size:13px}.tone{width:23px;height:23px}#save{font-size:12px;gap:5px;padding:8px 9px}.note{font-size:12px}.list{grid-template-columns:1fr}.line{flex-wrap:wrap;gap:8px;padding:14px}.line code{width:100%;font-size:13px}.line>svg{display:none}.line button{margin:3px 0 0;width:100%}.command{margin-top:18px}.command h2{font-size:16px}aside{border-radius:12px}dialog{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.recent{border-top:1px solid var(--line);margin-top:5px;padding-top:14px;display:grid;gap:8px;font-size:13px;font-weight:600}
+#recent{font:inherit;font-weight:450;font-size:14px;padding:8px 9px;border-radius:8px;cursor:pointer;background:#f6f7f9;color:#1c2531;border:1px solid #d5dbe2;width:100%}
+#recent:disabled{color:#697282;cursor:default}
+
+:root{font-size:16px}
+.layout{grid-template-columns:minmax(0,1fr) clamp(340px,27vw,400px)}
+.list label{flex:1;gap:10px;border:0;min-width:0}.list label>svg{width:29px;height:29px}.list small{font-size:13px}.list label>input{order:-1;flex-shrink:0;margin:0}.appRow{display:flex;align-items:center;gap:6px;border-top:1px solid #edf0f2}
+.get{display:block;color:#154cb9;background:#eef4ff;border-radius:8px;font-weight:600;text-decoration:none;padding:7px 10px;font-size:14px}.get:hover{background:#dbe8ff}
+.overview{display:flex;justify-content:space-between;align-items:center;gap:15px}.overview h2{margin-bottom:4px}#listDownload{color:white;background:#235cce;flex:none;padding:11px 20px;font-size:15px}#listDownload:hover{background:#16409f}
+details{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}summary{cursor:pointer;font-size:15px;font-weight:560}
+.command p,.note,.recent,#reset,#count{font-size:14px}.command .line{margin:12px 0}.command .credit{margin-top:29px}a{text-underline-offset:3px}
+#recent{appearance:none;padding-right:28px;background:#f6f7f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23313d49' stroke-width='1.5'/%3E%3C/svg%3E") right 10px center / 15px no-repeat}
+@media(max-width:980px){.layout{grid-template-columns:1fr}}
+@media(max-width:640px){.overview{flex-direction:column;align-items:stretch}.brand small{display:none}.brand{gap:7px}.list label{gap:7px}.get{padding:7px}.list small{font-size:12px}#save{font-size:14px}.segments button,#help{font-size:14px}.segments button{padding:8px 2px}.list label>svg{width:25px;height:25px}}
+@media(max-width:360px){.list label>svg{display:none}.segments button svg{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#203044" d="M1 7Q1 4 4 4H15V28H4Q1 28 1 25Z"/><path fill="#346cee" d="M18 4H28Q31 4 31 7V14H18Z"/><path fill="#608df2" d="M18 17H31V25Q31 28 28 28H18Z"/></svg>WinDesk<small>Windows 10 / 11</small></div>
+ <button id="help"><span data-glyph="info"></span>Как настроить</button>
+</header>
+<main>
+ <div class="layout">
+  <section aria-label="Макет рабочего стола">
+   <div class="intro">
+    <h1>Рабочий стол</h1>
+    <div class="segments" role="group" aria-label="Профиль">
+     <button id="Work" aria-pressed="true"><span data-glyph="work"></span>Работа</button>
+     <button id="Dev" aria-pressed="false"><span data-glyph="code"></span>Код</button>
+     <button id="Play" aria-pressed="false"><span data-glyph="game"></span>Игры</button>
+    </div>
+   </div>
+   <div id="screen">
+    <canvas id="landscape" width="2560" height="1440" aria-label="Пейзаж с озером и горными хребтами"></canvas>
+    <div class="tiles" aria-hidden="true"></div>
+    <div class="dock glass" aria-hidden="true"></div>
+    <button id="zoom" aria-label="Развернуть макет" aria-pressed="false"><span data-glyph="expand"></span></button>
+   </div>
+   <div class="control">
+    <div class="pal" role="group" aria-label="Цвет обоев">
+     <span>Обои</span>
+     <button class="tone" aria-label="Закат" title="Закат" aria-pressed="true" style="background:linear-gradient(150deg,#6f8aba 10%,#ffb996 46%,#4a6382 53%,#12243f)"></button>
+     <button class="tone" aria-label="Туман" title="Туман" aria-pressed="false" style="background:linear-gradient(150deg,#84b8c5,#f4dea4 46%,#46878b 53%,#143838)"></button>
+     <button class="tone" aria-label="Ночь" title="Ночь" aria-pressed="false" style="background:linear-gradient(150deg,#14133c,#9178c1 46%,#374177 53%,#141939)"></button>
+    </div>
+    <button id="save"><span data-glyph="download"></span>Скачать обои</button>
+   </div>
+   <p class="note">Пример раскладки. Скачай обои и программы, затем расставь ярлыки. В меню «Как настроить» есть инструкция по каждой части рабочего стола.</p>
+  </section>
+  <aside>
+   <div class="row"><h2>Приложения</h2><button id="reset">Сбросить</button></div>
+   <p id="count" aria-live="polite"></p>
+   <div id="apps" class="list"></div>
+   <label class="recent">Правая плитка
+    <select id="recent">
+     <option value="Downloads">Загрузки за 7 дней</option>
+     <option value="Pictures">Фото за 7 дней</option>
+     <option value="Off">Без подборки</option>
+    </select>
+   </label>
+  </aside>
+ </div>
+ <section class="command">
+  <div class="overview"><div><h2>Сохранить подборку</h2><p>Текстовый файл со ссылками на выбранные программы, именами авторов и краткой настройкой.</p></div><button id="listDownload">Скачать список</button></div>
+  <details><summary>Дополнительно · проверка через PowerShell</summary>
+   <p>Для локальной проверки <a href="https://github.com/justGoty/WinDesk/releases/latest/download/WinDesk.zip" target="_blank" rel="noopener noreferrer">скачай архив WinDesk</a>. Выполни команду в PowerShell из распакованной папки. Она только покажет план.</p>
+   <div class="line"><span data-glyph="terminal"></span><code id="command"></code><button id="copy"></button></div>
+   <p>Для создания групп после первого запуска PecoFence используй <code id="tilecmd"></code>. <a href="https://github.com/justGoty/WinDesk/blob/main/SETUP.md" target="_blank" rel="noopener noreferrer">Подробности и откат</a></p>
+  </details>
+  <p class="credit"><a href="https://github.com/justGoty/WinDesk" target="_blank" rel="noopener noreferrer">WinDesk на GitHub</a> · <a href="https://github.com/justGoty/WinDesk/blob/main/CREDITS.md" target="_blank" rel="noopener noreferrer">Авторы и источники</a></p>
+ </section>
+</main>
+<dialog aria-labelledby="how">
+ <div class="row"><h2 id="how">Как собрать рабочий стол</h2><form method="dialog"><button aria-label="Закрыть" type="submit"><span data-glyph="close"></span></button></form></div>
+ <ol>
+  <li>Выбери профиль и отметь нужные программы. «Скачать» откроет страницу разработчика или Microsoft Store. Если программа уже установлена, просто пропусти её.</li>
+  <li>Сохрани обои. В Windows открой изображение правой кнопкой и выбери «Сделать фоновым изображением рабочего стола».</li>
+  <li>В RustyFiles включи док. Для совместной работы с PecoFence открой Dock and desktop и включи Use Windows’ own desktop.</li>
+  <li>Запусти PecoFence, создай две группы и перетащи в них ярлыки. Для подборки добавь умную папку с фильтром за 7 дней. Подойдёт папка загрузок или изображений.</li>
+  <li>В PowerToys включи FancyZones для зон окон и Workspaces для запуска рабочих наборов. Оставь горячую клавишу Alt + Пробел только за одним поиском.</li>
+ </ol>
+ <p>Профили меняют подборку и макет. Настройки Windows и программы меняются только при самостоятельной установке.</p>
+ <a href="https://github.com/justGoty/WinDesk/blob/main/SETUP.md" target="_blank" rel="noopener noreferrer">Инструкция по установке и откату</a>
+</dialog>
+<script>
+'use strict';
+const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
+const catalog={"profiles":{"Work":{"apps":["Files","Tiles","Search","Zip","Zones","Share"],"groups":["Работа","Проекты"]},"Dev":{"apps":["Files","Tiles","Search","Zip","Zones","Share","Git","Code","Shell","Terminal"],"groups":["Код","Проекты"]},"Play":{"apps":["Files","Tiles","Search","Zip"],"groups":["Игры","Связь"]}},"apps":{"Files":{"name":"RustyFiles","id":null,"match":"^rusty\\s*files(\\s|$)","url":"https://rustyfiles.com/","author":"Özer Güzel (gelenmedya)"},"Tiles":{"name":"PecoFence","id":"DayuanJiang.PecoFence","match":"^PecoFence(\\s|$)","url":"https://pecofence.jiang.jp/ru/","author":"Dayuan Jiang"},"Search":{"name":"Everything","id":"voidtools.Everything","match":"^Everything(\\s|$)","url":"https://www.voidtools.com/downloads/","author":"David Carpenter · voidtools"},"Zip":{"name":"7-Zip","id":"7zip.7zip","match":"^7-Zip(?:\\s+\\d|$)","url":"https://www.7-zip.org/download.html","author":"Igor Pavlov"},"Zones":{"name":"PowerToys","id":"Microsoft.PowerToys","match":"^(Microsoft )?PowerToys(\\s|$)","url":"https://learn.microsoft.com/ru-ru/windows/powertoys/install","author":"Microsoft и участники PowerToys"},"Share":{"name":"LocalSend","id":"LocalSend.LocalSend","match":"^LocalSend(\\s|$)","url":"https://localsend.org/download?os=windows","author":"Tien Nam Do и участники LocalSend"},"Git":{"name":"Git","id":"Git.Git","match":"^Git( [0-9]| version |$)","url":"https://git-scm.com/install/windows","author":"Git for Windows и сообщество Git"},"Code":{"name":"VS Code","id":"Microsoft.VisualStudioCode","match":"^Microsoft Visual Studio Code( \\(|$)","url":"https://code.visualstudio.com/download","author":"Microsoft и участники Code – OSS"},"Shell":{"name":"PowerShell 7","id":"Microsoft.PowerShell","match":"^PowerShell 7([. -]|$)","url":"https://github.com/PowerShell/PowerShell/releases/latest","author":"Microsoft и участники PowerShell"},"Terminal":{"name":"Windows Terminal","id":"Microsoft.WindowsTerminal","match":"^(Microsoft )?Windows Terminal$","url":"https://apps.microsoft.com/detail/9n0dx20hk701","author":"Microsoft и участники Windows Terminal"}}};
+const profiles=catalog.profiles;
+const lineIcons={
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/>',
+work:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M3 12q9 4 18 0m-9 1v2"/>',
+code:'<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
+game:'<path d="M9 6h6q5-1 6 6l1 5q0 5-6-1H8q-6 6-6 1l1-5q1-7 6-6zM6 11h4m-2-2v4m7-1v.2m3-2.2v.2"/>',
+download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/>',
+expand:'<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>',
+terminal:'<path d="m4 5 7 7-7 7m9-1h7"/>',
+copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5q0-2-2-2H5q-2 0-2 2v9q0 2 2 2"/>',
+close:'<path d="m6 6 12 12M6 18 18 6"/>',
+ok:'<path d="m4 12 6 6L20 6"/>'
+};
+function glyph(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+lineIcons[name]+'</svg>'}
+all('[data-glyph]').forEach(x=>x.outerHTML=glyph(x.dataset.glyph));
+const art={
+Files:['#f39631','<path d="M5 10h8l3 3h11v11H5Z" fill="#bc5915"/><path d="M6 14h20v7H6Z" fill="#fff5c3"/><path d="M4 16h24l-2 9H6Z" fill="#ffd46a"/>'],
+Tiles:['#337de9','<path d="M6 7h8v18H6Zm11 0h9v7h-9Zm0 10h9v8h-9Z"/>'],
+Search:['#ee7938','<g fill="none" stroke="white" stroke-width="3.3"><circle cx="14" cy="14" r="7.5"/><path stroke-linecap="round" d="m19.5 19.5 6 6"/></g>'],
+Zip:['#26364c','<rect x="3" y="8" width="26" height="16" rx="2"/><text x="16" y="20" text-anchor="middle" fill="#26364c" font-size="12" font-weight="800">7z</text>'],
+Zones:['#2d3343','<path fill="#f06452" d="M5 6h10v9H5Z"/><path fill="#61bd75" d="M17 6h10v9H17Z"/><path fill="#54baf4" d="M5 17h10v9H5Z"/><path fill="#ffca4b" d="M17 17h10v9H17Z"/>'],
+Share:['#128678','<path fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" d="M6 12a11 11 0 0 1 17-3l3 3m0-6v6h-6M6 26v-6h6m-6 0 3 3a11 11 0 0 0 17-3"/>'],
+Git:['#f25737','<path stroke="white" stroke-width="2" fill="none" d="M10 6v20m0-7q12 0 12-9"/><circle cx="10" cy="7" r="3"/><circle cx="10" cy="25" r="3"/><circle cx="22" cy="10" r="3"/>'],
+Code:['#1160a6','<path d="M4 10 8 7l13 11V8L8 24l-4-3L22 4l6 3v18l-6 3Z" fill="#71cffa"/>'],
+Shell:['#2e6bdd','<path d="m7 8 10 8-10 8m10-1h7" fill="none" stroke="white" stroke-width="3"/>'],
+Terminal:['#262c39','<path d="m6 9 8 7-8 7m9-1h10" stroke="white" stroke-width="2.4" fill="none"/>'],
+Folder:['none','<path d="M1 7q0-2 2-2h9l3 3h14q2 0 2 2v15H1Z" fill="#e69f37"/><rect x="3" y="10" width="26" height="12" rx="1"/><path d="M1 13h30v12q0 2-2 2H3q-2 0-2-2Z" fill="#ffd779"/>'],
+Notes:['#2c78dc','<path d="M8 9h16M8 15h16M8 21h10" stroke="white" fill="none" stroke-width="2.5"/>'],
+Mail:['#e8f4ff','<path d="m4 9 12 8L28 9v15H4Z" fill="#3185ed"/><path d="m4 7 12 8L28 7Z" fill="#609ffe"/>'],
+Table:['#19804d','<path fill="#82d0a6" d="M14 6h12v20H14Z"/><path stroke="white" stroke-width="3" d="m6 10 10 12m0-12L6 22"/>'],
+Chat:['#5766e7','<path d="M8 10q8-5 16 0l3 11-5 3-2-3h-8l-2 3-5-3Z"/><g fill="#5766e7"><circle cx="12" cy="16" r="2"/><circle cx="20" cy="16" r="2"/></g>'],
+Steam:['#142f52','<path d="m2 18 11 5 9-12" stroke="white" stroke-width="4" fill="none"/><circle cx="21" cy="12" r="7"/><circle cx="21" cy="12" r="4.3" fill="#142f52"/><circle cx="12" cy="22" r="4"/>'],
+Game:['#7656c4','<path d="M8 9h16l4 15-7-4H11l-7 4Z"/><path stroke="#5742c4" stroke-width="2" d="M8 15h6m-3-3v6m9-2h1m1-3h1"/>'],
+Rec:['#242938','<circle cx="16" cy="16" r="9" stroke="#fff" stroke-width="2" fill="none"/><circle cx="16" cy="16" r="5" fill="#ff675c"/>'],
+Browser:['#30aace','<circle cx="16" cy="16" r="11" fill="#0169cc"/><path d="M3 17C4 3 26-1 28 15Q19 2 3 17Z" fill="#69efbd"/><path d="M4 16q10 10 24 1Q22 34 8 26Z" fill="#9adfff"/>'],
+Start:['none','<path fill="#77c9ff" d="M3 4h12v11H3Zm14 0h12v11H17ZM3 17h12v11H3Zm14 0h12v11H17Z"/>'],
+PDF:['#eb6157','<text x="16" y="20" font-size="11" text-anchor="middle" font-weight="700">PDF</text>'],
+Image:['#4a91d1','<circle cx="21" cy="10" r="3" fill="#ffda65"/><path d="m4 25 8-13 6 8 4-4 6 9Z" fill="#d8efff"/>']
+};
+function icon(key){const [color,shape]=art[key];return '<svg aria-hidden="true" viewBox="0 0 32 32" fill="#fff"><rect x="1" y="1" width="30" height="30" rx="7" fill="'+color+'"/>'+shape+'</svg>'}
+const captions={Files:'Файлы и док',Tiles:'Группы на рабочем столе',Search:'Поиск файлов по имени',Zip:'Архивы',Zones:'Зоны окон',Share:'Обмен по сети',Code:'Редактор кода',Git:'Контроль версий',Shell:'Скрипты и автоматизация',Terminal:'Вкладки терминала'};
+const shortcuts={
+'Работа':[['Notes','Заметки'],['Table','Таблицы'],['Mail','Почта']],
+'Проекты':[['Folder','Сайты'],['Folder','Дизайн'],['Folder','Архив']],
+'Код':[['Code','VS Code'],['Git','Git'],['Terminal','Терминал']],
+'Игры':[['Steam','Steam'],['Game','Игры'],['Rec','Запись']],
+'Связь':[['Chat','Discord'],['Mail','Почта'],['Browser','Браузер']]
+};
+let active='Work',tone=0,copyTimer;
+function drawTiles(){
+ const names=profiles[active].groups;
+ const block=(name,body)=>'<div class="tile glass"><div class="row"><div class="title">'+name+'</div><span class="ellipsis">•••</span></div>'+body+'</div>';
+ const recent=$('#recent').value;
+ const files=recent==='Pictures'?[['Image','Фото 03.jpg','15:21'],['Image','Фото 02.jpg','14:35'],['Image','Фото 01.jpg','вчера']]:[['PDF','Договор.pdf','14:20'],['Image','Эскиз.png','11:04'],['Zip','Материалы.zip','вчера']];
+ $('.tiles').innerHTML=names.map(n=>block(n,'<div class="icons">'+shortcuts[n].map(([i,v])=>'<div class="shortcut">'+icon(i)+v+'</div>').join('')+'</div>')).join('')+(recent==='Off'?'':block(recent==='Pictures'?'Фото за 7 дней':'Загрузки за 7 дней',files.map(([i,n,t])=>'<div class="file">'+icon(i)+n+'<span>'+t+'</span></div>').join('')));
+ $('.dock').innerHTML=['Start',null,'Files','Browser',...shortcuts[names[0]].map(x=>x[0]),null,'Search'].map(i=>i?icon(i):'<i></i>').join('');
+}
+function resetCopy(){clearTimeout(copyTimer);$('#copy').innerHTML=glyph('copy')+'Копировать'}
+function update(){
+ const selected=all('#apps input:checked').map(i=>i.value),total=profiles[active].apps.length;
+ $('#count').textContent='Выбрано '+selected.length+' из '+total;
+ all('#apps input').forEach(x=>x.disabled=selected.length===1&&x.checked);
+ $('#recent').disabled=!selected.includes('Tiles');
+ $('#tilecmd').parentElement.hidden=$('#recent').disabled;
+ const extra=$('#recent').value==='Downloads'||$('#recent').disabled?'':' -Recent '+$('#recent').value;
+ $('#command').textContent='.\\WinDesk.ps1 -Profile '+active+(selected.length===total?'':' -Only '+selected.join(','))+extra;
+ $('#tilecmd').textContent='.\\WinDesk.ps1 -Profile '+active+extra+' -Action Tiles -Apply';
+ $('.tiles').hidden=!selected.includes('Tiles');
+ $('.dock').hidden=!selected.includes('Files');
+ resetCopy();
+}
+function choose(name){
+ active=name;
+ all('.segments button').forEach(x=>x.setAttribute('aria-pressed',String(x.id===name)));
+ $('#apps').innerHTML=profiles[name].apps.map(k=>'<div class="appRow"><label>'+icon(k)+'<span>'+catalog.apps[k].name+'<small>'+captions[k]+'</small></span><input type="checkbox" checked value="'+k+'" id="app-'+k+'"></label><a class="get" target="_blank" rel="noopener noreferrer" href="'+catalog.apps[k].url+'" aria-label="Скачать '+catalog.apps[k].name+'" title="'+catalog.apps[k].author+'">Скачать</a></div>').join('');
+ drawTiles();update();
+}
+all('.segments button').forEach(btn=>btn.onclick=()=>choose(btn.id));
+$('#apps').onchange=update;
+$('#listDownload').onclick=()=>{
+ const items=all('#apps input:checked').map(i=>catalog.apps[i.value]);
+ const info=['WinDesk · '+$('#'+active).innerText,'https://github.com/justGoty/WinDesk',''];
+ for(const a of items)info.push(a.name+' — '+a.author,a.url,'');
+ info.push('Откройте ссылки и выберите версию под вашу систему. Устанавливайте приложения по одному.');
+ if(items.includes(catalog.apps.Files)&&items.includes(catalog.apps.Tiles))info.push('RustyFiles → Dock and desktop → Use Windows’ own desktop.');
+ if(items.includes(catalog.apps.Tiles))info.push('PecoFence — '+profiles[active].groups.join(', ')+'. '+$('#recent').selectedOptions[0].textContent+'.');
+ if(items.includes(catalog.apps.Zones))info.push('PowerToys — FancyZones для окон и Workspaces для запуска приложений.');
+ info.push('https://github.com/justGoty/WinDesk/blob/main/SETUP.md');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+info.join('\r\n')],{type:'text/plain;charset=utf-8'}));a.download='WinDesk-'+active+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+$('#reset').onclick=()=>{$('#recent').value='Downloads';choose(active)};
+$('#recent').onchange=()=>{drawTiles();update()};
+$('#help').onclick=()=>$('#how').closest('dialog').showModal();
+$('#copy').onclick=async()=>{
+ const txt=$('#command').textContent;
+ let ok=false;
+ try{await navigator.clipboard.writeText(txt);ok=true}catch{
+  const area=document.createElement('textarea');area.value=txt;area.style.position='fixed';area.style.top='0';document.body.appendChild(area);
+  area.select();try{ok=document.execCommand('copy')}catch{}area.remove();$('#copy').focus();
+ }
+ if(txt!==$('#command').textContent)return;
+ $('#copy').innerHTML=ok?glyph('ok')+'Скопировано':'Выдели команду и нажми Ctrl+C';
+ copyTimer=setTimeout(resetCopy,2200)
+};
+$('#zoom').onclick=()=>{
+ const full=document.body.classList.toggle('focus');
+ $('#zoom').setAttribute('aria-pressed',String(full));
+ $('#zoom').setAttribute('aria-label',full?'Свернуть макет':'Развернуть макет');
+ $('#zoom').innerHTML=glyph(full?'close':'expand');
+ for(const el of all('header,.intro,.control,aside,.command')) el.inert=full;
+ $('#zoom').focus({preventScroll:true})
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('focus'))$('#zoom').click()});
+choose('Work');
+
+// Deterministic landscape. The downloadable canvas contains no example files or controls.
+function draw(theme) {
+ const cv=$('#landscape'), ctx=cv.getContext('2d',{alpha:false}), w=cv.width, h=cv.height;
+ const [sky,mid,dawn,sun,water,...m]=[
+ ['#334f87','#94b3dc','#ffbf9b','#fff7cd','#28426a','#b98892','#8f7790','#696989','#48597c','#344b69','#1e334e','#0f2039'],
+ ['#255e7c','#81b6c0','#f7deb0','#fffbdf','#3c797d','#a2b8ab','#7b9fa4','#5b8c91','#386e79','#255463','#143c48','#0c2d35'],
+ ['#0c1031','#414b8a','#c197bb','#edeafb','#121c4e','#7572a7','#54588e','#424a82','#313d73','#202c5b','#18234b','#0b1434']
+ ][theme];
+ let seed=48831;
+ function r(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+ function grad(y0,y1,stops){const g=ctx.createLinearGradient(0,y0,0,y1);stops.forEach(([n,c])=>g.addColorStop(n,c));return g}
+ function rect(x,y,dx,dy,c){ctx.fillStyle=c;ctx.fillRect(x,y,dx,dy)}
+ function circle(x,y,rad,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill()}
+ const horizon=888, sx=1480, sy=theme===2?423:631;
+ rect(0,0,w,h,grad(0,horizon,[[0,sky],[.48,mid],[.87,dawn],[1,sun]]));
+ const aura=ctx.createRadialGradient(sx,sy,45,sx,sy,theme===2?365:860);
+ aura.addColorStop(0,sun+(theme===2?'38':'b0'));aura.addColorStop(.34,dawn+(theme===2?'1a':'80'));aura.addColorStop(1,dawn+'00');
+ rect(0,0,w,horizon,aura);
+ for(let i=0;i<620;i++) {
+   const x=r()*w, y=r()**1.5*540;
+   ctx.globalAlpha=r()*(theme===2?.8:.2);
+   circle(x,y,.4+r()*1.5,sun)
+ }
+ ctx.globalAlpha=1;
+ circle(sx,sy,theme===2?75:103,sun);
+ for(let j=0;j<90;j++){
+  const y=380+r()*390,x=r()*w,dx=30+r()*560;
+  ctx.globalAlpha=.015+r()*.08;
+  ctx.fillStyle=sun;ctx.beginPath();ctx.ellipse(x,y,dx,r()*4+.4,-.014,0,Math.PI*2);ctx.fill()
+ }
+ ctx.globalAlpha=1;
+ function ridge(coords,color,noise,base,trees) {
+  let heights=[];
+  function mix(x,y,toX,toY,n){
+    if(toX-x<3){heights.push([x,y]);return}
+    const my=(y+toY)/2+(r()-.5)*n;
+    const mx=(x+toX)/2;
+    mix(x,y,mx,my,n*.57);mix(mx,my,toX,toY,n*.57)
+  }
+  for(let i=1;i<coords.length;i++)mix(...coords[i-1],...coords[i],noise);
+  heights.push(coords[coords.length-1]);
+  ctx.beginPath();ctx.moveTo(heights[0][0],base);
+  heights.forEach(([x,y])=>ctx.lineTo(x,y));
+  ctx.lineTo(coords[coords.length-1][0],base);ctx.closePath();ctx.fillStyle=color;ctx.fill();
+  if(trees)for(const [x,y] of heights){
+   if(r()<.6&&y<base-4){
+    const t=(.11+r()**3)*trees;
+    ctx.beginPath();ctx.moveTo(x,y-t);
+    for(let i=1;i<7;i++){
+     ctx.lineTo(x+i*t*.026,y-t+i*t*.157);
+     ctx.lineTo(x+i*t*.012,y-t+i*t*.145);
+    }
+    ctx.lineTo(x+t*.16,y+t*.15);ctx.lineTo(x-t*.16,y+t*.15);
+    for(let i=6;i>0;i--){
+      ctx.lineTo(x-i*t*.026,y-t+i*t*.157);
+      ctx.lineTo(x-i*t*.012,y-t+i*t*.125);
+    }ctx.closePath();ctx.fill()
+   }
+  }
+ }
+ ridge([[-3,560],[550,650],[690,569],[760,590],[917,448],[978,517],[1034,504],[1228,675],[1290,655],[1401,757],[1610,724],[1848,567],[1920,593],[2180,390],[w+3,470]],m[0],66,horizon,0);
+ ridge([[-3,521],[312,480],[431,565],[508,559],[664,633],[828,619],[1202,748],[1393,779],[1550,799],[1860,676],[2025,602],[2270,562],[w+3,483]],m[1],52,horizon,0);
+ ridge([[-3,390],[250,421],[567,645],[763,670],[942,751],[1219,799],[1450,868],[1680,751],[1852,731],[1993,704],[2299,535],[w+3,461]],m[2],38,horizon,8);
+ ridge([[-3,498],[179,562],[402,698],[553,718],[778,798],[1240,878],[1380,891],[1540,862],[1919,774],[2100,716],[2440,601],[w+3,526]],m[3],22,horizon,17);
+ const mist=grad(710,horizon,[[0,dawn+'00'],[1,dawn+'77']]);rect(0,710,w,horizon-710,mist);
+ rect(0,horizon,w,h-horizon,grad(horizon,h,[[0,dawn],[.35,mid],[1,water]]));
+ ctx.save();ctx.translate(0,horizon*2);ctx.scale(1,-1);ctx.globalAlpha=.5;ctx.drawImage(cv,0,0,w,horizon,0,0,w,horizon);ctx.restore();
+ for(let i=0;i<6000;i++){
+   const k=r(),y=horizon+Math.pow(k,1.4)*555,x=r()*w;
+   ctx.globalAlpha=.025+r()*.25;rect(x,y,r()*(50+k*150),.4+r()*2,r()>.56?mid:water)
+ }
+ for(let i=0;i<540;i++){
+   const k=r(),y=horizon+k*475,x=sx+(r()+r()-1)*(210+k*190);
+   ctx.globalAlpha=r()*.69*(1-k);rect(x,y,3+r()*118,1+r()*2,sun)
+ }
+ ctx.globalAlpha=1;
+ ridge([[-2,589],[140,691],[450,739],[719,851],[1033,901],[1040,917]],m[4],22,917,31);
+
+ ridge([[1681,992],[1720,984],[1989,904],[2263,805],[w+3,728]],m[4],26,992,39);
+ ridge([[-2,773],[298,870],[482,917],[673,1054],[811,1090],[839,1100]],m[5],23,1100,63);
+ ridge([[1681,1263],[1751,1256],[1917,1159],[2147,1109],[2425,921],[w+3,894]],m[5],35,1263,93);
+ ridge([[-2,925],[217,1016],[379,1075],[540,1264],[949,1406],[1238,1470],[1493,1462],[1840,1383],[2145,1286],[2355,1201],[w+3,1025]],m[6],55,h+32,178);
+ for(let i=0;i<13;i++){
+  const x=949+r()*359,y=303+r()*123,a=4+r()*11;
+  ctx.beginPath();ctx.moveTo(x-a,y-4);ctx.quadraticCurveTo(x-a*.3,y-3,x,y+3);ctx.quadraticCurveTo(x+a*.35,y-3,x+a,y-4);
+  ctx.strokeStyle=m[5]+'bb';ctx.lineWidth=1.6;ctx.stroke()
+ }
+}
+all('.tone').forEach((btn,idx)=>btn.onclick=()=>{
+ tone=idx;draw(tone);all('.tone').forEach(t=>t.setAttribute('aria-pressed',String(t===btn)));
+});
+$('#save').onclick=()=>{
+ const link=document.createElement('a');link.download='WinDesk-'+['Sunset','Mist','Moon'][tone]+'-2560x1440.png';
+ $('#landscape').toBlob(b=>{if(!b)return;link.href=URL.createObjectURL(b);link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)},'image/png')
+};
+draw(0);
+</script>
+</body>
+</html>
