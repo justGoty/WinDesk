@@ -104,7 +104,7 @@ namespace WinDesk
             };
             Window.Closing+=(s,e)=>{if(Running){e.Cancel=true;Stop();}};
             Label("SourceStatus").Text=WingetAvailable?"Источник · WinGet":"WinGet недоступен";
-            Log("WinDesk 0.3.0. Список приложений встроен в программу. Установка только после вашего выбора.");
+            Log("WinDesk 0.3.1. Список приложений встроен в программу. Установка только после вашего выбора.");
             if(!WingetAvailable)Log("Проверьте «Установщик приложений» Microsoft и псевдоним winget.exe.");
             Filter();Refresh();
         }

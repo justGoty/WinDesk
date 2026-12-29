@@ -11,8 +11,8 @@ using System.Web.Script.Serialization;
 
 [assembly: AssemblyTitle("WinDesk")]
 [assembly: AssemblyDescription("WinDesk — выбор и установка утилит Windows")]
-[assembly: AssemblyVersion("0.3.0.0")]
-[assembly: AssemblyFileVersion("0.3.0.0")]
+[assembly: AssemblyVersion("0.3.1.0")]
+[assembly: AssemblyFileVersion("0.3.1.0")]
 [assembly: AssemblyProduct("WinDesk")]
 
 namespace WinDesk

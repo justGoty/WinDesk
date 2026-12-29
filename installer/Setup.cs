@@ -112,16 +112,28 @@ namespace WinDesk
             if(code!=0)throw new IOException("PecoFence вернул "+code+". Проверьте первый запуск и повторите настройку.");
             return output;
         }
+        // WinGet can put the portable package directory on PATH instead of creating aliases.
+        // Look only in the two built-in locations, even before a fresh terminal can see PATH.
+        internal static string InstalledFence(IEnumerable<string> roots) {
+            foreach(var root in roots) {
+                if(String.IsNullOrEmpty(root)||!Path.IsPathRooted(root)) continue;
+                foreach(var subdir in new[]{@"Microsoft\WinGet\Links",
+                    @"Microsoft\WinGet\Packages\DayuanJiang.PecoFence_Microsoft.Winget.Source_8wekyb3d8bbwe"}) {
+                    var dir=Path.Combine(root,subdir);
+                    var path=Path.Combine(dir,"pecofence.exe");
+                    if(File.Exists(path)&&File.Exists(Path.Combine(dir,"pecofence-cli.exe")))return path;
+                }
+            }
+            return null;
+        }
         public static string Tiles() {
             var cli=FindCli();
             if(cli==null && Process.GetProcessesByName("pecofence").Length==0) {
-                foreach(var dir in new[]{Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                                          Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles)}) {
-                    var path=Path.Combine(dir,@"Microsoft\WinGet\Links\pecofence.exe");
-                    if(!File.Exists(path))continue;
+                var path=InstalledFence(new[]{Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles)});
+                if(path!=null) {
                     using(Process.Start(new ProcessStartInfo(path){UseShellExecute=false,WorkingDirectory=Path.GetDirectoryName(path)})){}
                     for(int i=0;i<35 && cli==null;i++){System.Threading.Thread.Sleep(400);cli=FindCli();}
-                    break;
                 }
             }
             if(cli==null)throw new IOException("Откройте PecoFence, завершите первый запуск и повторите настройку групп.");
